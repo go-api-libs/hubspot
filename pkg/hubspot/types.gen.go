@@ -40,7 +40,7 @@ type ListContactsParams struct {
 	// A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
 	Associations []string
 	// The maximum number of results to display per page.
-	Limit int32
+	Limit *int32
 	// A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
 	Properties []string
 	// A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored. Usage of this parameter will reduce the maximum number of contacts that can be read by a single request.

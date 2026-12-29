@@ -40,7 +40,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	}
 
 	t.Run("ListContacts", func(t *testing.T) {
-		_, err := c.ListContacts(t.Context(), &ListContactsParams{After: "sample", Archived: true, Associations: []string{"sample"}, Limit: 1, Properties: []string{"sample"}, PropertiesWithHistory: []string{"sample"}})
+		_, err := c.ListContacts(t.Context(), &ListContactsParams{After: "sample", Archived: true, Associations: []string{"sample"}, Limit: new(int32(1)), Properties: []string{"sample"}, PropertiesWithHistory: []string{"sample"}})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -210,7 +210,7 @@ func TestFake_Answered(t *testing.T) {
 	}
 
 	t.Run("ListContacts", func(t *testing.T) {
-		if _, err := c.ListContacts(t.Context(), &ListContactsParams{After: "sample", Archived: true, Associations: []string{"sample"}, Limit: 1, Properties: []string{"sample"}, PropertiesWithHistory: []string{"sample"}}); err != nil {
+		if _, err := c.ListContacts(t.Context(), &ListContactsParams{After: "sample", Archived: true, Associations: []string{"sample"}, Limit: new(int32(1)), Properties: []string{"sample"}, PropertiesWithHistory: []string{"sample"}}); err != nil {
 			t.Fatal(err)
 		}
 	})

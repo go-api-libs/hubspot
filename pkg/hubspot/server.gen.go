@@ -517,7 +517,7 @@ func parseListContactsArgs(req *http.Request) (params ListContactsParams, err er
 			return params, fmt.Errorf("invalid limit: %w", err)
 		}
 
-		params.Limit = int32(v)
+		params.Limit = new(int32(v))
 	}
 
 	params.Properties = query["properties"]

@@ -1433,7 +1433,7 @@ func TestClient_Params(t *testing.T) {
 			After:                 "after",
 			Archived:              true,
 			Associations:          []string{""},
-			Limit:                 5,
+			Limit:                 new(int32(5)),
 			Properties:            []string{""},
 			PropertiesWithHistory: []string{""},
 		})

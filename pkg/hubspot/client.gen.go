@@ -138,8 +138,8 @@ func (c *Client) ListContacts(ctx context.Context, params *ListContactsParams) (
 			q.Add("associations", v)
 		}
 
-		if params.Limit != 0 {
-			q["limit"] = []string{strconv.FormatInt(int64(params.Limit), 10)}
+		if params.Limit != nil {
+			q["limit"] = []string{strconv.FormatInt(int64(*params.Limit), 10)}
 		}
 
 		for _, v := range params.Properties {
