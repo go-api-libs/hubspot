@@ -1,26 +1,26 @@
 {
-  "description": "Go library for the HubSpot API. Read and write CRM contacts: create, read, update, archive, batch, search, merge and GDPR delete.",
-  "topics": [
-    "api",
-    "api-client",
-    "api-library",
-    "go",
-    "golang",
-    "hubspot",
-    "hubspot-api",
-    "integration",
-    "openapi",
-    "openapi3"
-  ],
-  "devtoolVersion": "v0.0.0-20261228212803-6e85e0b22826",
-  "kind": "apilib",
-  "private": true,
-  "tools": {
-    "golangci-lint": "v2.16.0",
-    "govulncheck": "v1.11.0",
-    "pkgsite": "v0.8.0"
-  },
-  "apilib": {
-    "ownGenerate": true
-  }
+	"description": "Go library for the HubSpot API. Read and write CRM contacts: create, read, update, archive, batch, search, merge and GDPR delete.",
+	"topics": [
+		"api",
+		"api-client",
+		"api-library",
+		"go",
+		"golang",
+		"hubspot",
+		"hubspot-api",
+		"integration",
+		"openapi",
+		"openapi3"
+	],
+	"coverage": 82,
+	"devtoolVersion": "v0.0.0-20261229154824-e9a736ee85c1",
+	"kind": "apilib",
+	"tools": {
+		"golangci-lint": "v2.16.0",
+		"govulncheck": "v1.11.0",
+		"pkgsite": "v0.8.0"
+	},
+	"apilib": {
+		"ownGenerate": true
+	}
 }
