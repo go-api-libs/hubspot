@@ -1,0 +1,2125 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Contacts",
+    "description": "CRM objects such as companies, contacts, deals, line items, products, tickets, and quotes are standard objects in HubSpot’s CRM. These core building blocks support custom properties, store critical information, and play a central role in the HubSpot application.\n\n## Supported Object Types\n\nThis API provides access to collections of CRM objects, which return a map of property names to values. Each object type has its own set of default properties, which can be found by exploring the [CRM Object Properties API](https://developers.hubspot.com/docs/methods/crm-properties/crm-properties-overview).\n\n|Object Type |Properties returned by default |\n|--|--|\n| `companies` | `name`, `domain` |\n| `contacts` | `firstname`, `lastname`, `email` |\n| `deals` | `dealname`, `amount`, `closedate`, `pipeline`, `dealstage` |\n| `products` | `name`, `description`, `price` |\n| `tickets` | `content`, `hs_pipeline`, `hs_pipeline_stage`, `hs_ticket_category`, `hs_ticket_priority`, `subject` |\n\nFind a list of all properties for an object type using the [CRM Object Properties](https://developers.hubspot.com/docs/methods/crm-properties/get-properties) API. e.g. `GET https://api.hubapi.com/properties/v2/companies/properties`. Change the properties returned in the response using the `properties` array in the request body.",
+    "version": "v3",
+    "x-hubspot-product-tier-requirements": {
+      "marketing": "FREE",
+      "sales": "FREE",
+      "service": "FREE",
+      "cms": "FREE",
+      "commerce": "FREE",
+      "crmHub": "FREE",
+      "dataHub": "FREE"
+    },
+    "x-hubspot-api-use-case": "Retrieve a contact by ID to bring that contact data into your external system.",
+    "x-hubspot-related-documentation": [
+      {
+        "name": "Contacts Guide",
+        "url": "https://developers.hubspot.com/docs/guides/api/crm/objects/contacts"
+      }
+    ],
+    "x-hubspot-introduction": "Use the contacts API to create and manage contacts."
+  },
+  "servers": [
+    {
+      "url": "https://api.hubapi.com/crm/v3/objects/contacts"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "Basic"
+        ],
+        "summary": "Retrieve contacts",
+        "description": "Retrieve all contacts, using query parameters to specify the information that gets returned.",
+        "operationId": "ListContacts",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/after"
+          },
+          {
+            "$ref": "#/components/parameters/archived"
+          },
+          {
+            "$ref": "#/components/parameters/associations"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/properties"
+          },
+          {
+            "$ref": "#/components/parameters/propertiesWithHistory"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ListContactsOk"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-hubspot-user-level-auth": {
+          "internalOnly": false
+        }
+      },
+      "post": {
+        "tags": [
+          "Basic"
+        ],
+        "summary": "Create a contact",
+        "description": "Create a single contact. Include a `properties` object to define [property values](https://developers.hubspot.com/docs/guides/api/crm/properties) for the contact, along with an `associations` array to define [associations](https://developers.hubspot.com/docs/guides/api/crm/associations/associations-v4) with other CRM records.",
+        "operationId": "CreateContact",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/CreateContact"
+        },
+        "responses": {
+          "201": {
+            "$ref": "#/components/responses/CreateContactCreated"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-hubspot-user-level-auth": {
+          "internalOnly": false
+        }
+      }
+    },
+    "/batch/archive": {
+      "post": {
+        "tags": [
+          "Batch"
+        ],
+        "summary": "Archive a batch of contacts",
+        "description": "Archive a batch of contacts by ID. Archived contacts can be restored within 90 days of deletion. Learn more about the [data impacted by contact deletions](https://knowledge.hubspot.com/privacy-and-consent/understand-restorable-and-permanent-contact-deletions) and how to [restore archived records](https://knowledge.hubspot.com/records/restore-deleted-records).",
+        "operationId": "ArchiveContacts",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/ArchiveContacts"
+        },
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/ArchiveContactsNoContent"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-hubspot-user-level-auth": {
+          "internalOnly": false
+        }
+      }
+    },
+    "/batch/create": {
+      "post": {
+        "tags": [
+          "Batch"
+        ],
+        "summary": "Create a batch of contacts",
+        "description": "Create a batch of contacts. The `inputs` array can contain a `properties` object to define property values for each record, along with an `associations` array to define [associations](https://developers.hubspot.com/docs/guides/api/crm/associations/associations-v4) with other CRM records.",
+        "operationId": "CreateContacts",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/CreateContacts"
+        },
+        "responses": {
+          "201": {
+            "$ref": "#/components/responses/CreateContactsCreated"
+          },
+          "207": {
+            "$ref": "#/components/responses/CreateContactsMultiStatus"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-hubspot-user-level-auth": {
+          "internalOnly": false
+        }
+      }
+    },
+    "/batch/read": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/archived"
+        }
+      ],
+      "post": {
+        "tags": [
+          "Batch"
+        ],
+        "summary": "Retrieve a batch of contacts",
+        "description": "Retrieve a batch of contacts by ID (`contactId`) or unique property value (`idProperty`).",
+        "operationId": "ReadContacts",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/ReadContacts"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ReadContactsOk"
+          },
+          "207": {
+            "$ref": "#/components/responses/ReadContactsMultiStatus"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-hubspot-user-level-auth": {
+          "internalOnly": false
+        }
+      }
+    },
+    "/batch/update": {
+      "post": {
+        "tags": [
+          "Batch"
+        ],
+        "summary": "Update a batch of contacts",
+        "description": "Update a batch of contacts by ID (`contactId`) or unique property value (`idProperty`). Provided property values will be overwritten. Read-only and non-existent properties will result in an error. Properties values can be cleared by passing an empty string.",
+        "operationId": "UpdateContacts",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UpdateContacts"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/UpdateContactsOk"
+          },
+          "207": {
+            "$ref": "#/components/responses/UpdateContactsMultiStatus"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-hubspot-user-level-auth": {
+          "internalOnly": false
+        }
+      }
+    },
+    "/batch/upsert": {
+      "post": {
+        "tags": [
+          "Batch"
+        ],
+        "summary": "Create or update a batch of contacts",
+        "description": "Upsert a batch of contacts. The `inputs` array can contain a `properties` object to define property values for each record.",
+        "operationId": "UpsertContacts",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UpsertContacts"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/UpsertContactsOk"
+          },
+          "207": {
+            "$ref": "#/components/responses/UpsertContactsMultiStatus"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-hubspot-user-level-auth": {
+          "internalOnly": false
+        }
+      }
+    },
+    "/gdpr-delete": {
+      "post": {
+        "tags": [
+          "Advanced"
+        ],
+        "summary": "Permanently delete a contact (GDPR-compliant)",
+        "description": "Permanently delete a contact and all associated content to follow GDPR. Use optional property `idProperty` set to `email` to identify contact by email address. If email address is not found, the email address will be added to a blocklist and prevent it from being used in the future. Learn more about [permanently deleting contacts](https://knowledge.hubspot.com/privacy-and-consent/how-do-i-perform-a-gdpr-delete-in-hubspot).",
+        "operationId": "PurgeContact",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/PurgeContact"
+        },
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/PurgeContactNoContent"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/merge": {
+      "post": {
+        "tags": [
+          "Advanced"
+        ],
+        "summary": "Merge two contacts",
+        "description": "Merge two contact records. Learn more about [merging records](https://knowledge.hubspot.com/records/merge-records).",
+        "operationId": "MergeContacts",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/MergeContacts"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/MergeContactsOk"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-hubspot-user-level-auth": {
+          "internalOnly": false
+        }
+      }
+    },
+    "/search": {
+      "post": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "Search for contacts",
+        "description": "Search for contacts by filtering on properties, searching through associations, and sorting results. Learn more about [CRM search](https://developers.hubspot.com/docs/guides/api/crm/search#make-a-search-request).",
+        "operationId": "SearchContacts",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/SearchContacts"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SearchContactsOk"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-hubspot-rate-limit-exemptions": [
+          "ten-secondly"
+        ],
+        "x-hubspot-user-level-auth": {
+          "internalOnly": false
+        }
+      }
+    },
+    "/{contactId}": {
+      "get": {
+        "tags": [
+          "Basic"
+        ],
+        "summary": "Retrieve a contact",
+        "description": "Retrieve a contact by its ID (`contactId`) or by a unique property (`idProperty`). You can specify what is returned using the `properties` query parameter.",
+        "operationId": "GetContact",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/contactId"
+          },
+          {
+            "$ref": "#/components/parameters/archived3"
+          },
+          {
+            "$ref": "#/components/parameters/associations"
+          },
+          {
+            "$ref": "#/components/parameters/idProperty"
+          },
+          {
+            "$ref": "#/components/parameters/properties2"
+          },
+          {
+            "$ref": "#/components/parameters/propertiesWithHistory2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/GetContactOk"
+          },
+          "404": {
+            "$ref": "#/components/responses/GetContactNotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-hubspot-user-level-auth": {
+          "internalOnly": false
+        }
+      },
+      "delete": {
+        "tags": [
+          "Basic"
+        ],
+        "summary": "Archive a contact",
+        "description": "Delete a contact by ID. Deleted contacts can be restored within 90 days of deletion. Learn more about the [data impacted by contact deletions](https://knowledge.hubspot.com/privacy-and-consent/understand-restorable-and-permanent-contact-deletions) and how to [restore archived records](https://knowledge.hubspot.com/records/restore-deleted-records).",
+        "operationId": "ArchiveContact",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/contactId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/ArchiveContactNoContent"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-hubspot-user-level-auth": {
+          "internalOnly": false
+        }
+      },
+      "patch": {
+        "tags": [
+          "Basic"
+        ],
+        "summary": "Update a contact",
+        "description": "Update an existing contact, identified by ID or email/unique property value. To identify a contact by ID, include the ID in the request URL path. To identify a contact by their email or other unique property, include the email/property value in the request URL path, and add the `idProperty` query parameter (`/crm/v3/objects/contacts/jon@website.com?idProperty=email`). Provided property values will be overwritten. Read-only and non-existent properties will result in an error. Properties values can be cleared by passing an empty string.",
+        "operationId": "UpdateContact",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/contactId"
+          },
+          {
+            "$ref": "#/components/parameters/idProperty2"
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UpdateContact"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/UpdateContactOk"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-hubspot-user-level-auth": {
+          "internalOnly": false
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AssociatedId": {
+        "description": "Contains the id and type of an association",
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "The unique identifier for the associated object.",
+            "type": "string"
+          },
+          "type": {
+            "description": "The type of associations.",
+            "type": "string",
+            "example": "deal_to_contact"
+          }
+        },
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "AssociatedIds": {
+        "description": "A list of associated IDs retrieved from the API request.",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/AssociatedId"
+        }
+      },
+      "AssociationCategory": {
+        "description": "The category of the association, indicating its origin or purpose. Valid values include \"HUBSPOT_DEFINED\", \"USER_DEFINED\", \"INTEGRATOR_DEFINED\", and \"WORK\".",
+        "type": "string",
+        "enum": [
+          "HUBSPOT_DEFINED",
+          "INTEGRATOR_DEFINED",
+          "USER_DEFINED",
+          "WORK"
+        ]
+      },
+      "AssociationSpec": {
+        "description": "Defines the type, direction, and details of the relationship between two CRM objects.",
+        "type": "object",
+        "properties": {
+          "associationCategory": {
+            "$ref": "#/components/schemas/AssociationCategory"
+          },
+          "associationTypeId": {
+            "description": "An integer representing the unique identifier for the type of association.",
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "associationCategory",
+          "associationTypeId"
+        ]
+      },
+      "AssociationSpecs": {
+        "description": "The types of associations that exist between the object and other entities, indicating the nature of their relationship.",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/AssociationSpec"
+        }
+      },
+      "BatchInputSimplePublicObjectBatchInput": {
+        "type": "object",
+        "properties": {
+          "inputs": {
+            "description": "An array of simple public objects to be processed in the batch operation. Each object in the array contains the data necessary for the specific operation being performed.",
+            "$ref": "#/components/schemas/SimplePublicObjectBatchInputs"
+          }
+        },
+        "required": [
+          "inputs"
+        ]
+      },
+      "BatchInputSimplePublicObjectBatchInputForCreate": {
+        "description": "Represents a batch input for creating multiple simple public objects in a single request. This component is used to streamline the process of adding new objects to a HubSpot account by allowing multiple entries to be created at once.",
+        "type": "object",
+        "properties": {
+          "inputs": {
+            "$ref": "#/components/schemas/SimplePublicObjectBatchInputForCreates"
+          }
+        },
+        "required": [
+          "inputs"
+        ]
+      },
+      "BatchInputSimplePublicObjectId": {
+        "description": "Represents a batch input payload containing a list of simple public object IDs. This component is used when performing batch operations on multiple objects within HubSpot.",
+        "type": "object",
+        "properties": {
+          "inputs": {
+            "$ref": "#/components/schemas/SimplePublicObjectIds"
+          }
+        },
+        "required": [
+          "inputs"
+        ]
+      },
+      "BatchReadInputSimplePublicObjectId": {
+        "description": "Specifies the input for reading a batch of CRM objects, including arrays of object IDs, requested property names (with optional history), and an optional unique identifying property.",
+        "type": "object",
+        "properties": {
+          "idProperty": {
+            "description": "When using a custom unique value property to retrieve records, the name of the property. Do not include this parameter if retrieving by record ID.",
+            "type": "string"
+          },
+          "inputs": {
+            "description": "An array of SimplePublicObjectId objects, each containing the ID of an object to be read.",
+            "$ref": "#/components/schemas/SimplePublicObjectIds"
+          },
+          "properties": {
+            "description": "An array of the property names to be returned in the response. If a specified property is not present on the requested object(s), it will be ignored.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "email"
+            }
+          },
+          "propertiesWithHistory": {
+            "description": "An array of the property names to be returned along with their history of previous values. If a specified property is not present on the requested object(s), it will be ignored.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "inputs",
+          "properties",
+          "propertiesWithHistory"
+        ]
+      },
+      "BatchResponseSimplePublicObject": {
+        "description": "A public object batch response object",
+        "type": "object",
+        "properties": {
+          "completedAt": {
+            "description": "The timestamp when the batch processing was completed, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-29T13:47:27.137Z"
+          },
+          "links": {
+            "description": "A map of link names to associated URIs, providing additional information or actions related to the batch operation.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "requestedAt": {
+            "description": "The timestamp when the batch request was initially made, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "results": {
+            "$ref": "#/components/schemas/SimplePublicObjects"
+          },
+          "startedAt": {
+            "description": "The timestamp when the batch processing began, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-29T13:47:25.946Z"
+          },
+          "status": {
+            "description": "The status of the batch processing request. The expected value is \"COMPLETE\".",
+            "$ref": "#/components/schemas/BatchSimplePublicObjectStatus"
+          }
+        },
+        "required": [
+          "completedAt",
+          "results",
+          "startedAt",
+          "status"
+        ]
+      },
+      "BatchResponseSimplePublicObjectWithErrors": {
+        "description": "Represents the result of a batch operation on CRM objects, including the processing status, batch results, timestamps, and a list of any errors encountered during the operation.",
+        "type": "object",
+        "properties": {
+          "completedAt": {
+            "description": "The timestamp when the batch process was completed, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "errors": {
+            "$ref": "#/components/schemas/StandardErrors"
+          },
+          "links": {
+            "description": "An object containing relevant links related to the batch request.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "numErrors": {
+            "description": "The number of errors encountered during the batch process.",
+            "type": "integer",
+            "format": "int32"
+          },
+          "requestedAt": {
+            "description": "The timestamp when the batch process was initiated, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "results": {
+            "$ref": "#/components/schemas/SimplePublicObjects"
+          },
+          "startedAt": {
+            "description": "The timestamp when the batch process began execution, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "description": "The status of the batch processing request - \"PENDING\", \"PROCESSING\", \"CANCELLED\", or \"COMPLETE\"",
+            "$ref": "#/components/schemas/BatchSimplePublicObjectStatus"
+          }
+        },
+        "required": [
+          "completedAt",
+          "results",
+          "startedAt",
+          "status"
+        ]
+      },
+      "BatchResponseSimplePublicUpsertObject": {
+        "description": "Represents the result of a batch upsert operation, including the operation’s status, timestamps, and a list of successfully created or updated objects.",
+        "type": "object",
+        "properties": {
+          "completedAt": {
+            "description": "The timestamp when the batch process was completed, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-29T13:47:28.211Z"
+          },
+          "links": {
+            "description": "A map of link names to associated URIs, providing additional information or actions related to the batch operation.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "requestedAt": {
+            "description": "The timestamp when the batch process was initiated, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "results": {
+            "$ref": "#/components/schemas/SimplePublicUpsertObjects"
+          },
+          "startedAt": {
+            "description": "The timestamp when the batch process began execution, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-29T13:47:27.802Z"
+          },
+          "status": {
+            "description": "The status of the batch processing request. Can be: \"PENDING\", \"PROCESSING\", \"CANCELED\", or \"COMPLETE\".",
+            "$ref": "#/components/schemas/BatchSimplePublicObjectStatus"
+          }
+        },
+        "required": [
+          "completedAt",
+          "results",
+          "startedAt",
+          "status"
+        ]
+      },
+      "BatchResponseSimplePublicUpsertObjectWithErrors": {
+        "description": "Represents the response from a batch upsert operation, including the status, timestamps, successfully processed objects, and any errors that occurred during processing.",
+        "type": "object",
+        "properties": {
+          "completedAt": {
+            "description": "The timestamp when the batch process was completed, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "errors": {
+            "$ref": "#/components/schemas/StandardErrors"
+          },
+          "links": {
+            "description": "An object containing relevant links related to the batch request.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "numErrors": {
+            "description": "The number of errors encountered during the batch process.",
+            "type": "integer",
+            "format": "int32"
+          },
+          "requestedAt": {
+            "description": "The timestamp when the batch process was initiated, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "results": {
+            "$ref": "#/components/schemas/SimplePublicUpsertObjects"
+          },
+          "startedAt": {
+            "description": "The timestamp when the batch process began execution, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "description": "The status of the batch processing request. Can be: \"PENDING\", \"PROCESSING\", \"CANCELLED\", or \"COMPLETE\".",
+            "$ref": "#/components/schemas/BatchSimplePublicObjectStatus"
+          }
+        },
+        "required": [
+          "completedAt",
+          "results",
+          "startedAt",
+          "status"
+        ]
+      },
+      "BatchSimplePublicObjectStatus": {
+        "type": "string",
+        "enum": [
+          "CANCELED",
+          "COMPLETE",
+          "PENDING",
+          "PROCESSING"
+        ],
+        "example": "COMPLETE"
+      },
+      "CollectionResponseAssociatedId": {
+        "description": "Represents a collection of associated IDs returned by an API request, including pagination details for navigating through the results.",
+        "type": "object",
+        "properties": {
+          "paging": {
+            "$ref": "#/components/schemas/Paging"
+          },
+          "results": {
+            "$ref": "#/components/schemas/AssociatedIds"
+          }
+        },
+        "required": [
+          "results"
+        ]
+      },
+      "CollectionResponseSimplePublicObjectWithAssociationsForwardPaging": {
+        "description": "Represents a paginated collection response that includes simple public objects with their associations. This component is used to handle the results and pagination details when retrieving a list of objects from the API.",
+        "type": "object",
+        "properties": {
+          "paging": {
+            "$ref": "#/components/schemas/ForwardPaging"
+          },
+          "results": {
+            "$ref": "#/components/schemas/SimplePublicObjectWithAssociationses"
+          }
+        },
+        "required": [
+          "results"
+        ]
+      },
+      "CollectionResponseWithTotalSimplePublicObject": {
+        "description": "Represents a list of simple objects returned from an API request, along with the total count of objects available.",
+        "type": "object",
+        "properties": {
+          "paging": {
+            "$ref": "#/components/schemas/Paging"
+          },
+          "results": {
+            "description": "An array containing the simple public objects returned in the current page of the response. This property is required.",
+            "$ref": "#/components/schemas/SimplePublicObjects"
+          },
+          "total": {
+            "description": "The number of available results",
+            "type": "integer",
+            "format": "int32",
+            "example": 1
+          }
+        },
+        "required": [
+          "results",
+          "total"
+        ]
+      },
+      "Error": {
+        "description": "Represents an error response returned by the API when an operation fails. This component is used in various endpoints to provide detailed information about the error encountered.",
+        "type": "object",
+        "properties": {
+          "category": {
+            "description": "The error category",
+            "type": "string"
+          },
+          "context": {
+            "description": "Context about the error condition",
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "correlationId": {
+            "description": "A unique identifier for the request. Include this value with any error reports or support tickets",
+            "type": "string",
+            "format": "uuid",
+            "example": "aeb5f871-7f07-4993-9211-075dc63e7cbf"
+          },
+          "errors": {
+            "$ref": "#/components/schemas/ErrorDetails"
+          },
+          "links": {
+            "description": "A map of link names to associated URIs containing documentation about the error or recommended remediation steps",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "message": {
+            "description": "A human readable message describing the error along with remediation steps where appropriate",
+            "type": "string",
+            "example": "An error occurred"
+          },
+          "subCategory": {
+            "description": "A specific category that contains more specific detail about the error",
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "correlationId",
+          "message"
+        ],
+        "example": {
+          "message": "Invalid input (details will vary based on the error)",
+          "correlationId": "aeb5f871-7f07-4993-9211-075dc63e7cbf",
+          "category": "VALIDATION_ERROR",
+          "links": {
+            "knowledge-base": "https://www.hubspot.com/products/service/knowledge-base"
+          }
+        }
+      },
+      "ErrorDetail": {
+        "description": "Represents detailed information about an error that occurred in the API. This component is used to provide additional context and specifics about errors, typically as part of an error response.",
+        "type": "object",
+        "properties": {
+          "code": {
+            "description": "The status code associated with the error detail",
+            "type": "string"
+          },
+          "context": {
+            "description": "Context about the error condition",
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "in": {
+            "description": "The name of the field or parameter in which the error was found.",
+            "type": "string"
+          },
+          "message": {
+            "description": "A human readable message describing the error along with remediation steps where appropriate",
+            "type": "string"
+          },
+          "subCategory": {
+            "description": "A specific category that contains more specific detail about the error",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "ErrorDetails": {
+        "description": "further information about the error",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ErrorDetail"
+        }
+      },
+      "Filter": {
+        "description": "Defines a single condition for searching CRM objects, specifying the property to filter on, the operator to use (such as equals, greater than, or contains), and the value(s) to compare against. ",
+        "type": "object",
+        "properties": {
+          "highValue": {
+            "description": "The upper boundary value when using ranged-based filters.",
+            "type": "string"
+          },
+          "operator": {
+            "$ref": "#/components/schemas/FilterOperator"
+          },
+          "propertyName": {
+            "description": "The name of the property to apply the filter to.",
+            "type": "string",
+            "example": "email"
+          },
+          "value": {
+            "description": "The value to match against the property.",
+            "type": "string",
+            "example": "*@go-api-libs-record.example.com"
+          },
+          "values": {
+            "description": "The values to match against the property.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "operator",
+          "propertyName"
+        ]
+      },
+      "FilterGroup": {
+        "description": "Represents a group of filters used to query data within HubSpot. This component is used to define criteria for filtering records in various API endpoints.",
+        "type": "object",
+        "properties": {
+          "filters": {
+            "$ref": "#/components/schemas/Filters"
+          }
+        },
+        "required": [
+          "filters"
+        ]
+      },
+      "FilterGroups": {
+        "description": "Up to 6 groups of filters defining additional query criteria.",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/FilterGroup"
+        }
+      },
+      "FilterOperator": {
+        "description": "The comparison operator used in the filter, such as \"EQ\" or \"GT\".",
+        "type": "string",
+        "enum": [
+          "BETWEEN",
+          "CONTAINS_TOKEN",
+          "EQ",
+          "GT",
+          "GTE",
+          "HAS_PROPERTY",
+          "IN",
+          "LT",
+          "LTE",
+          "NEQ",
+          "NOT_CONTAINS_TOKEN",
+          "NOT_HAS_PROPERTY",
+          "NOT_IN"
+        ],
+        "example": "CONTAINS_TOKEN"
+      },
+      "Filters": {
+        "description": "A list of individual filter criteria that are applied together as a group. Each filter specifies a condition that records must meet to be included in the results.",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Filter"
+        }
+      },
+      "ForwardPaging": {
+        "description": "Paging information for forward-only pagination. Contains the next page reference when more results are available; omitted or empty on the last page.",
+        "type": "object",
+        "properties": {
+          "next": {
+            "$ref": "#/components/schemas/NextPage"
+          }
+        }
+      },
+      "NextPage": {
+        "description": "Specifies the paging information needed to retrieve the next set of results in a paginated API response",
+        "type": "object",
+        "properties": {
+          "after": {
+            "description": "A paging cursor token for retrieving subsequent pages.",
+            "type": "string"
+          },
+          "link": {
+            "description": "A URL that can be used to retrieve the next page results.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "after"
+        ],
+        "example": {
+          "after": "NTI1Cg%3D%3D",
+          "link": "?after=NTI1Cg%3D%3D"
+        }
+      },
+      "Paging": {
+        "description": "Represents the pagination information for navigating through a list of results in the API. It provides details on how to access the previous or next set of results.",
+        "type": "object",
+        "properties": {
+          "next": {
+            "$ref": "#/components/schemas/NextPage"
+          },
+          "prev": {
+            "$ref": "#/components/schemas/PreviousPage"
+          }
+        }
+      },
+      "PreviousPage": {
+        "description": "specifies the paging information needed to retrieve the previous set of results in a paginated API response",
+        "type": "object",
+        "properties": {
+          "before": {
+            "description": "A paging cursor token for retrieving previous pages.",
+            "type": "string"
+          },
+          "link": {
+            "description": "A URL that can be used to retrieve the previous pages' results.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "before"
+        ]
+      },
+      "PublicAssociationsForObject": {
+        "description": "Represents the associations for a specific object in HubSpot, detailing the types of associations and the related objects involved.",
+        "type": "object",
+        "properties": {
+          "to": {
+            "$ref": "#/components/schemas/PublicObjectId"
+          },
+          "types": {
+            "$ref": "#/components/schemas/AssociationSpecs"
+          }
+        },
+        "required": [
+          "to",
+          "types"
+        ]
+      },
+      "PublicAssociationsForObjects": {
+        "description": "An array of associations that define the relationships between the objects being created and other existing objects. This property is required.",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/PublicAssociationsForObject"
+        }
+      },
+      "PublicGdprDeleteInput": {
+        "description": "An input that contains the information required to process a public GDPR data deletion request.",
+        "type": "object",
+        "properties": {
+          "idProperty": {
+            "description": "The name of a property whose values are unique for this object. An alternative to identifying a contact by ID.",
+            "type": "string",
+            "example": "email"
+          },
+          "objectId": {
+            "description": "The ID of the contact to permanently delete.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "objectId"
+        ]
+      },
+      "PublicMergeInput": {
+        "description": "Input data for merging two records.",
+        "type": "object",
+        "properties": {
+          "objectIdToMerge": {
+            "description": "The object ID of the record that the merge will not set as the current value after the merge.",
+            "type": "string",
+            "example": "272831703057"
+          },
+          "primaryObjectId": {
+            "description": "The object ID of the record that the merge will generally set as the current value after the merge.",
+            "type": "string",
+            "example": "272831703056"
+          }
+        },
+        "required": [
+          "objectIdToMerge",
+          "primaryObjectId"
+        ]
+      },
+      "PublicObjectId": {
+        "description": "Contains the Id of a Public Object",
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "The unique ID of the object.",
+            "type": "string",
+            "example": "430001"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "PublicObjectSearchRequest": {
+        "description": "Describes a search request",
+        "type": "object",
+        "properties": {
+          "after": {
+            "description": "A paging cursor token for retrieving subsequent pages.",
+            "type": "string",
+            "example": ""
+          },
+          "filterGroups": {
+            "$ref": "#/components/schemas/FilterGroups"
+          },
+          "limit": {
+            "description": "The maximum results to return, up to 200 objects.",
+            "type": "integer",
+            "format": "int32",
+            "example": 10
+          },
+          "properties": {
+            "description": "A list of property names to include in the response.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "email"
+            }
+          },
+          "query": {
+            "description": "The search query string, up to 3000 characters.",
+            "type": "string"
+          },
+          "sorts": {
+            "description": "Specifies sorting order based on object properties.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "email"
+            }
+          }
+        },
+        "required": [
+          "after",
+          "filterGroups",
+          "limit",
+          "properties",
+          "sorts"
+        ]
+      },
+      "PublicObjectWarning": {
+        "description": "Represents a warning message related to a public object in HubSpot, providing details about the nature and context of the warning.",
+        "type": "object",
+        "properties": {
+          "category": {
+            "description": "The classification of the warning, indicating the type or nature of the issue.",
+            "type": "string"
+          },
+          "context": {
+            "description": "Additional information or metadata about the warning, providing context for understanding the issue.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "message": {
+            "description": "The text of the warning message, providing information about the issue or alert.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "context",
+          "message"
+        ]
+      },
+      "PublicObjectWarnings": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/PublicObjectWarning"
+        }
+      },
+      "SimplePublicObject": {
+        "description": "A simple public object.",
+        "type": "object",
+        "properties": {
+          "archived": {
+            "description": "Whether the object is archived.",
+            "type": "boolean"
+          },
+          "archivedAt": {
+            "description": "The timestamp when the object was archived, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "createdAt": {
+            "description": "The timestamp when the object was created, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-29T13:47:24.680Z"
+          },
+          "id": {
+            "description": "The unique ID of the object.",
+            "type": "string",
+            "example": "272831664971"
+          },
+          "objectWriteTraceId": {
+            "description": "An identifier used to trace the write request for the object. Set a unique ID for each write operation; it is returned with any errors so you can identify which request encountered which error.",
+            "type": "string"
+          },
+          "properties": {
+            "description": "Key-value pairs representing the properties of the object.",
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "example": "2026-12-29T13:47:24.680Z"
+            }
+          },
+          "propertiesWithHistory": {
+            "description": "Key-value pairs representing the properties of the object along with their history, each with a timestamp and source information.",
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ValueWithTimestamps"
+            }
+          },
+          "updatedAt": {
+            "description": "The timestamp when the object was last updated, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-29T13:47:24.680Z"
+          },
+          "url": {
+            "description": "The URL associated with the object.",
+            "type": "string",
+            "example": "https://app.hubspot.com/contacts/*******/record/0-1/272831664971"
+          },
+          "warnings": {
+            "$ref": "#/components/schemas/PublicObjectWarnings"
+          }
+        },
+        "required": [
+          "archived",
+          "createdAt",
+          "id",
+          "properties",
+          "updatedAt"
+        ],
+        "example": {
+          "archived": false,
+          "createdAt": "2019-10-30T03:30:17.883Z",
+          "id": "512",
+          "properties": {
+            "property_checkbox": "false",
+            "property_date": "1572480000000",
+            "property_dropdown": "choice_b",
+            "property_multiple_checkboxes": "chocolate;strawberry",
+            "property_number": "17",
+            "property_radio": "option_1",
+            "property_string": "value"
+          },
+          "updatedAt": "2019-12-07T16:50:06.678Z"
+        }
+      },
+      "SimplePublicObjectBatchInput": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "The ID of the contact to update. This can be the object ID, or the unique property value of the `idProperty` property.",
+            "type": "string",
+            "example": "272831703056"
+          },
+          "idProperty": {
+            "description": "The name of a unique property, when identifying records by property. ",
+            "type": "string",
+            "example": "my_unique_property_name"
+          },
+          "objectWriteTraceId": {
+            "description": "A unique identifier for tracing the request.",
+            "type": "string"
+          },
+          "properties": {
+            "description": "Key-value pairs representing the properties of the object.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "example": "Babbage"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "properties"
+        ]
+      },
+      "SimplePublicObjectBatchInputForCreate": {
+        "description": "An input object that contains a collection of objects to be created together in a batch.",
+        "type": "object",
+        "properties": {
+          "associations": {
+            "$ref": "#/components/schemas/PublicAssociationsForObjects"
+          },
+          "objectWriteTraceId": {
+            "description": "An identifier used for tracing the creation or update request of the object.",
+            "type": "string"
+          },
+          "properties": {
+            "description": "Key value pairs representing the properties of the object.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "example": "Charles"
+            }
+          }
+        },
+        "required": [
+          "associations",
+          "properties"
+        ]
+      },
+      "SimplePublicObjectBatchInputForCreates": {
+        "description": "An array of simple public objects to be created. Each object in the array contains the necessary data for creating a new entry in the system.",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/SimplePublicObjectBatchInputForCreate"
+        }
+      },
+      "SimplePublicObjectBatchInputs": {
+        "type": "array",
+        "items": {
+          "description": "Contains an array of CRM object records to be processed in a batch operation, each defined by their ID and properties.",
+          "$ref": "#/components/schemas/SimplePublicObjectBatchInput"
+        }
+      },
+      "SimplePublicObjectIds": {
+        "description": "An array of simple public object IDs to be processed in the batch operation.",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/PublicObjectId"
+        }
+      },
+      "SimplePublicObjectInput": {
+        "description": "Represents the input required to update a CRM object, containing an object with property names and their corresponding values.",
+        "type": "object",
+        "properties": {
+          "properties": {
+            "description": "Key value pairs representing the properties of the object.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "example": "Analyst"
+            }
+          }
+        },
+        "required": [
+          "properties"
+        ],
+        "example": {
+          "properties": {
+            "property_checkbox": "false",
+            "property_date": "1572480000000",
+            "property_dropdown": "choice_b",
+            "property_multiple_checkboxes": "chocolate;strawberry",
+            "property_number": "17",
+            "property_radio": "option_1",
+            "property_string": "value"
+          }
+        }
+      },
+      "SimplePublicObjectInputForCreate": {
+        "description": "Is the input object used to create a new CRM object, containing the properties to be set and optional associations to link the new record with other CRM objects.",
+        "type": "object",
+        "properties": {
+          "associations": {
+            "description": "An array that specifies the relationships between the new public object and existing objects. This is required to establish how the new object is connected within the system.",
+            "$ref": "#/components/schemas/PublicAssociationsForObjects"
+          },
+          "properties": {
+            "description": "Key-value pairs for setting properties for the new object.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "example": "Ada"
+            }
+          }
+        },
+        "required": [
+          "associations",
+          "properties"
+        ]
+      },
+      "SimplePublicObjectWithAssociations": {
+        "description": "Represents a CRM object along with its properties, timestamps, and a set of associated object IDs grouped by association type.",
+        "type": "object",
+        "properties": {
+          "archived": {
+            "description": "Whether the object is archived.",
+            "type": "boolean"
+          },
+          "archivedAt": {
+            "description": "The timestamp when the object was archived, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-29T13:47:39.364Z"
+          },
+          "associations": {
+            "description": "A map of associated object types to their associated IDs.",
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CollectionResponseAssociatedId"
+            }
+          },
+          "createdAt": {
+            "description": "The timestamp when the object was created, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-29T13:47:24.680Z"
+          },
+          "id": {
+            "description": "The unique ID of the object.",
+            "type": "string",
+            "example": "272831664971"
+          },
+          "objectWriteTraceId": {
+            "description": "An identifier used for tracing the creation or update request of the object.",
+            "type": "string"
+          },
+          "properties": {
+            "description": "Key value pairs representing the properties of the object.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "example": "2026-12-29T13:47:24.680Z"
+            }
+          },
+          "propertiesWithHistory": {
+            "description": "Key-value pairs representing the properties of the object along with their history.",
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ValueWithTimestamps"
+            }
+          },
+          "updatedAt": {
+            "description": "The timestamp when the object was last updated, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-29T13:47:24.680Z"
+          },
+          "url": {
+            "description": "The URL link to access this object.",
+            "type": "string",
+            "example": "https://app.hubspot.com/contacts/*******/record/0-1/272831664971"
+          },
+          "warnings": {
+            "$ref": "#/components/schemas/PublicObjectWarnings"
+          }
+        },
+        "required": [
+          "archived",
+          "createdAt",
+          "id",
+          "properties",
+          "updatedAt"
+        ]
+      },
+      "SimplePublicObjectWithAssociationses": {
+        "description": "An array of simple public objects that are included in the current page of the response. Each object may include its associated data.",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/SimplePublicObjectWithAssociations"
+        }
+      },
+      "SimplePublicObjects": {
+        "description": "An array of SimplePublicObject items representing the results of the batch operation.",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/SimplePublicObject"
+        }
+      },
+      "SimplePublicUpsertObject": {
+        "description": "Represents a CRM object that has either been created or updated (upserted)",
+        "type": "object",
+        "properties": {
+          "archived": {
+            "description": "Whether the object is archived.",
+            "type": "boolean"
+          },
+          "archivedAt": {
+            "description": "The timestamp when the object was archived, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "createdAt": {
+            "description": "The timestamp when the object was created, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-29T13:47:25.965Z"
+          },
+          "id": {
+            "description": "The unique ID of the object.",
+            "type": "string",
+            "example": "272831703057"
+          },
+          "new": {
+            "description": "Whether the property is new.",
+            "type": "boolean"
+          },
+          "objectWriteTraceId": {
+            "description": "An identifier for tracing the creation request.",
+            "type": "string"
+          },
+          "properties": {
+            "description": "Key value pairs representing the properties of the object.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "example": "2026-12-29T13:47:25.965Z"
+            }
+          },
+          "propertiesWithHistory": {
+            "description": "Key-value pairs representing the properties of the object along with their history.",
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ValueWithTimestamps"
+            }
+          },
+          "updatedAt": {
+            "description": "The timestamp when the object was last updated, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-29T13:47:27.817Z"
+          },
+          "url": {
+            "description": "The URL associated with the object.",
+            "type": "string",
+            "example": "https://app.hubspot.com/contacts/*******/record/0-1/272831703057"
+          },
+          "warnings": {
+            "$ref": "#/components/schemas/PublicObjectWarnings"
+          }
+        },
+        "required": [
+          "archived",
+          "createdAt",
+          "id",
+          "new",
+          "properties",
+          "updatedAt"
+        ]
+      },
+      "SimplePublicUpsertObjects": {
+        "description": "An array of SimplePublicUpsertObject items representing the results of the batch upsert operation.",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/SimplePublicUpsertObject"
+        }
+      },
+      "StandardError": {
+        "description": "Represents a standard error response in the HubSpot API, providing detailed information about an error that occurred during an API request.",
+        "type": "object",
+        "properties": {
+          "category": {
+            "description": "The main category of the error.",
+            "type": "string"
+          },
+          "context": {
+            "description": "Additional context-specific information related to the error.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "errors": {
+            "description": "The detailed error objects.",
+            "$ref": "#/components/schemas/ErrorDetails"
+          },
+          "id": {
+            "description": "A unique ID for the error instance.",
+            "type": "string"
+          },
+          "links": {
+            "description": "URLs linking to documentation or resources associated with the error.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "message": {
+            "description": "A human-readable string describing the error and possible remediation steps.",
+            "type": "string"
+          },
+          "status": {
+            "description": "A text status code for the error, typically \"error\".",
+            "type": "string"
+          },
+          "subCategory": {
+            "description": "A more specific error category within each main category.",
+            "type": "object"
+          }
+        },
+        "required": [
+          "category",
+          "context",
+          "errors",
+          "links",
+          "message",
+          "status"
+        ]
+      },
+      "StandardErrors": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/StandardError"
+        }
+      },
+      "ValueWithTimestamp": {
+        "description": "Property model that includes timestamp.",
+        "type": "object",
+        "properties": {
+          "sourceId": {
+            "description": "A string identifier for the specific source of the value.",
+            "type": "string",
+            "example": "69389112"
+          },
+          "sourceLabel": {
+            "description": "A human-readable label.",
+            "type": "string"
+          },
+          "sourceType": {
+            "description": "A string indicating the type of source from which the value originated.",
+            "type": "string",
+            "example": "INTEGRATION"
+          },
+          "timestamp": {
+            "description": "The timestamp when the property was updated, in ISO 8601 format.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-29T13:47:24.680Z"
+          },
+          "updatedByUserId": {
+            "description": "The ID of the user who last updated the property.",
+            "type": "integer",
+            "format": "int32"
+          },
+          "value": {
+            "description": "The property value.",
+            "type": "string",
+            "example": "Ada"
+          }
+        },
+        "required": [
+          "sourceType",
+          "timestamp",
+          "value"
+        ]
+      },
+      "ValueWithTimestamps": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ValueWithTimestamp"
+        }
+      }
+    },
+    "responses": {
+      "ArchiveContactNoContent": {
+        "description": "No content"
+      },
+      "ArchiveContactsNoContent": {
+        "description": "No content"
+      },
+      "CreateContactCreated": {
+        "description": "successful operation",
+        "headers": {
+          "Location": {
+            "description": "URL of the newly created resource",
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SimplePublicObject"
+            }
+          }
+        }
+      },
+      "CreateContactsCreated": {
+        "description": "successful operation",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BatchResponseSimplePublicObject"
+            }
+          }
+        }
+      },
+      "CreateContactsMultiStatus": {
+        "description": "multiple statuses",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BatchResponseSimplePublicObjectWithErrors"
+            }
+          }
+        }
+      },
+      "Error": {
+        "description": "An error occurred.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "GetContactNotFound": {
+        "description": "Not Found",
+        "content": {
+          "text/html": {}
+        }
+      },
+      "GetContactOk": {
+        "description": "successful operation",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SimplePublicObjectWithAssociations"
+            }
+          }
+        }
+      },
+      "ListContactsOk": {
+        "description": "successful operation",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CollectionResponseSimplePublicObjectWithAssociationsForwardPaging"
+            }
+          }
+        }
+      },
+      "MergeContactsOk": {
+        "description": "successful operation",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SimplePublicObject"
+            }
+          }
+        }
+      },
+      "PurgeContactNoContent": {
+        "description": "No content"
+      },
+      "ReadContactsMultiStatus": {
+        "description": "multiple statuses",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BatchResponseSimplePublicObjectWithErrors"
+            }
+          }
+        }
+      },
+      "ReadContactsOk": {
+        "description": "successful operation",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BatchResponseSimplePublicObject"
+            }
+          }
+        }
+      },
+      "SearchContactsOk": {
+        "description": "successful operation",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CollectionResponseWithTotalSimplePublicObject"
+            }
+          }
+        }
+      },
+      "UpdateContactOk": {
+        "description": "successful operation",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SimplePublicObject"
+            }
+          }
+        }
+      },
+      "UpdateContactsMultiStatus": {
+        "description": "multiple statuses",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BatchResponseSimplePublicObjectWithErrors"
+            }
+          }
+        }
+      },
+      "UpdateContactsOk": {
+        "description": "successful operation",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BatchResponseSimplePublicObject"
+            }
+          }
+        }
+      },
+      "UpsertContactsMultiStatus": {
+        "description": "multiple statuses",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BatchResponseSimplePublicUpsertObjectWithErrors"
+            }
+          }
+        }
+      },
+      "UpsertContactsOk": {
+        "description": "successful operation",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BatchResponseSimplePublicUpsertObject"
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "after": {
+        "name": "after",
+        "in": "query",
+        "description": "The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.",
+        "style": "form",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "archived": {
+        "name": "archived",
+        "in": "query",
+        "description": "Whether to return only results that have been archived.",
+        "style": "form",
+        "schema": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "archived3": {
+        "name": "archived",
+        "in": "query",
+        "description": "Whether to return only results that have been archived.",
+        "style": "form",
+        "schema": {
+          "type": "boolean",
+          "default": false,
+          "example": true
+        }
+      },
+      "associations": {
+        "name": "associations",
+        "in": "query",
+        "description": "A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.",
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "contactId": {
+        "name": "contactId",
+        "in": "path",
+        "description": "The ID of the contact, or the value of its property idProperty names.",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": ".+"
+        }
+      },
+      "idProperty": {
+        "name": "idProperty",
+        "in": "query",
+        "description": "The name of a property whose values are unique for this object type",
+        "style": "form",
+        "schema": {
+          "type": "string",
+          "example": "email"
+        }
+      },
+      "idProperty2": {
+        "name": "idProperty",
+        "in": "query",
+        "description": "The name of a property whose values are unique for this object type",
+        "style": "form",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "limit": {
+        "name": "limit",
+        "in": "query",
+        "description": "The maximum number of results to display per page.",
+        "style": "form",
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "default": 10
+        }
+      },
+      "properties": {
+        "name": "properties",
+        "in": "query",
+        "description": "A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.",
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "properties2": {
+        "name": "properties",
+        "in": "query",
+        "description": "A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.",
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "example": "email"
+          }
+        }
+      },
+      "propertiesWithHistory": {
+        "name": "propertiesWithHistory",
+        "in": "query",
+        "description": "A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored. Usage of this parameter will reduce the maximum number of contacts that can be read by a single request.",
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "propertiesWithHistory2": {
+        "name": "propertiesWithHistory",
+        "in": "query",
+        "description": "A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored.",
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "example": "firstname"
+          },
+          "example": [
+            "firstname"
+          ]
+        }
+      }
+    },
+    "requestBodies": {
+      "ArchiveContacts": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BatchInputSimplePublicObjectId"
+            }
+          }
+        }
+      },
+      "CreateContact": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SimplePublicObjectInputForCreate"
+            }
+          }
+        }
+      },
+      "CreateContacts": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BatchInputSimplePublicObjectBatchInputForCreate"
+            }
+          }
+        }
+      },
+      "MergeContacts": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PublicMergeInput"
+            }
+          }
+        }
+      },
+      "PurgeContact": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PublicGdprDeleteInput"
+            }
+          }
+        }
+      },
+      "ReadContacts": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BatchReadInputSimplePublicObjectId"
+            }
+          }
+        }
+      },
+      "SearchContacts": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PublicObjectSearchRequest"
+            }
+          }
+        }
+      },
+      "UpdateContact": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SimplePublicObjectInput"
+            }
+          }
+        }
+      },
+      "UpdateContacts": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "description": "Represents a batch input component used to handle multiple simple public objects in a single API request. This component is typically used when performing batch operations to create, update, or delete multiple records simultaneously.",
+              "$ref": "#/components/schemas/BatchInputSimplePublicObjectBatchInput"
+            }
+          }
+        }
+      },
+      "UpsertContacts": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "description": "Represents a batch input operation for upserting simple public objects in HubSpot. This component is used to process multiple upsert operations in a single request, improving efficiency and performance.",
+              "$ref": "#/components/schemas/BatchInputSimplePublicObjectBatchInput"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "name": "HUBSPOT_ACCESS_TOKEN",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Advanced"
+    },
+    {
+      "name": "Basic"
+    },
+    {
+      "name": "Batch"
+    },
+    {
+      "name": "Search"
+    }
+  ],
+  "x-hubspot-available-client-libraries": [
+    "Node",
+    "Python",
+    "Ruby",
+    "PHP"
+  ],
+  "x-hubspot-product-tier-requirements": {
+    "marketing": "FREE",
+    "sales": "FREE",
+    "service": "FREE",
+    "cms": "FREE",
+    "commerce": "FREE",
+    "crmHub": "FREE",
+    "dataHub": "FREE"
+  }
+}

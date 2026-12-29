@@ -1,0 +1,1326 @@
+[
+	{
+		"request": {
+			"method": "POST",
+			"url": "https://api.hubapi.com/crm/v3/objects/contacts",
+			"header": {
+				"Authorization": "Bearer **************",
+				"Content-Type": "application/json",
+				"User-Agent": "Contacts"
+			},
+			"body": {
+				"associations": [],
+				"properties": {
+					"email": "john.doe@example.com",
+					"firstname": "Ada",
+					"lastname": "Lovelace"
+				}
+			}
+		},
+		"response": {
+			"statusCode": 201,
+			"header": {
+				"Access-Control-Allow-Credentials": "false",
+				"Cf-Cache-Status": "DYNAMIC",
+				"Cf-Ray": "a71941a69fcde255-ORD",
+				"Content-Type": "application/json;charset=utf-8",
+				"Date": "Tue, 29 Dec 2026 13:47:24 GMT",
+				"Location": "https://api.hubapi.com/crm/v3/objects/contacts,/crm/v3/objects/contacts/272831664971",
+				"Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+				"Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=QEznauRfEmWciLXTaix3Ka%2BK32AhY%2B6UuRwFd5EdewgVvhvY%2BtOlccWTdi6w%2BFA%2FQqzjN49%2F5fwbrZCXtCzogX8qLqfxUWTUPNo3y19IHVxMYwvIPE0IC09E5Y8%2BEJDz\"}]}",
+				"Server": "cloudflare",
+				"Server-Timing": "hcid;desc=\"01a2c20e-445e-75f1-9b2c-a491bbac74a1\", cfr;desc=\"a71941a6dc76dade-IAD\"",
+				"Set-Cookie": "*******************************************************************************************************************************************************************************************************************************************************************************************************************************",
+				"Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+				"Vary": "origin, accept-encoding",
+				"X-Hubspot-Correlation-Id": "01a2c20e-445e-75f1-9b2c-a491bbac74a1",
+				"X-Hubspot-Ratelimit-Daily": "250000",
+				"X-Hubspot-Ratelimit-Daily-Remaining": "249940",
+				"X-Hubspot-Ratelimit-Interval-Milliseconds": "10000",
+				"X-Hubspot-Ratelimit-Max": "100",
+				"X-Hubspot-Ratelimit-Remaining": "95",
+				"X-Hubspot-Ratelimit-Secondly": "10",
+				"X-Hubspot-Ratelimit-Secondly-Remaining": "9"
+			},
+			"body": {
+				"id": "272831664971",
+				"properties": {
+					"createdate": "2026-12-29T13:47:24.680Z",
+					"email": "john.doe@example.com",
+					"firstname": "Ada",
+					"hs_all_contact_vids": "272831664971",
+					"hs_associated_target_accounts": "0",
+					"hs_content_membership_email": "john.doe@example.com",
+					"hs_currently_enrolled_in_prospecting_agent": "false",
+					"hs_email_domain": "go-api-libs-record.example.com",
+					"hs_full_name_or_email": "Ada Lovelace",
+					"hs_is_contact": "true",
+					"hs_is_unworked": "true",
+					"hs_membership_has_accessed_private_content": "0",
+					"hs_normalized_email": "john.doe@example.com",
+					"hs_num_active_contracts": "0",
+					"hs_num_associated_open_deals": "0",
+					"hs_object_id": "272831664971",
+					"hs_object_source": "INTEGRATION",
+					"hs_object_source_id": "********",
+					"hs_object_source_label": "INTEGRATION",
+					"hs_pipeline": "contacts-lifecycle-pipeline",
+					"hs_prospecting_agent_actively_enrolled_count": "0",
+					"hs_prospecting_agent_total_enrolled_count": "0",
+					"hs_registered_member": "0",
+					"hs_sequences_actively_enrolled_count": "0",
+					"hs_v2_date_entered_current_stage": "2026-12-29T13:47:24.680Z",
+					"hs_v2_time_in_current_stage": "2026-12-29T13:47:24.680Z",
+					"lastmodifieddate": "2026-12-29T13:47:24.680Z",
+					"lastname": "Lovelace",
+					"lifecyclestage": "lead",
+					"num_notes": "0"
+				},
+				"createdAt": "2026-12-29T13:47:24.680Z",
+				"updatedAt": "2026-12-29T13:47:24.680Z",
+				"archived": false,
+				"url": "https://app.hubspot.com/contacts/*******/record/0-1/272831664971"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.hubapi.com/crm/v3/objects/contacts/272831664971?properties=email&properties=firstname&properties=lastname&propertiesWithHistory=firstname",
+			"header": {
+				"Authorization": "Bearer **************",
+				"User-Agent": "Contacts"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Access-Control-Allow-Credentials": "false",
+				"Cf-Cache-Status": "DYNAMIC",
+				"Cf-Ray": "a71941a95986e255-ORD",
+				"Content-Type": "application/json;charset=utf-8",
+				"Date": "Tue, 29 Dec 2026 13:47:25 GMT",
+				"Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+				"Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=45kDestBI8S2XOmJKU6VyRKfZx7Yu%2FlJgspewMDUh4mbATPUSGRFLZZhi3T27hMFekWC1LvNAICiF1Fh9Ieon0SHk9bzsvJuqPMNO%2F%2FZbrsU5jR28hs22%2BhEwGI0J7hW\"}]}",
+				"Server": "cloudflare",
+				"Server-Timing": "hcid;desc=\"01a2c20e-4618-7ed1-9985-e1721cd2ead5\", cfr;desc=\"a71941a99f1345e6-IAD\"",
+				"Set-Cookie": "******************************************************************************************************************************************************************************************************************************************************************************************************************************",
+				"Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+				"Vary": "origin, accept-encoding",
+				"X-Hubspot-Correlation-Id": "01a2c20e-4618-7ed1-9985-e1721cd2ead5",
+				"X-Hubspot-Ratelimit-Daily": "250000",
+				"X-Hubspot-Ratelimit-Daily-Remaining": "249939",
+				"X-Hubspot-Ratelimit-Interval-Milliseconds": "10000",
+				"X-Hubspot-Ratelimit-Max": "100",
+				"X-Hubspot-Ratelimit-Remaining": "95",
+				"X-Hubspot-Ratelimit-Secondly": "10",
+				"X-Hubspot-Ratelimit-Secondly-Remaining": "9"
+			},
+			"body": {
+				"id": "272831664971",
+				"properties": {
+					"createdate": "2026-12-29T13:47:24.680Z",
+					"email": "john.doe@example.com",
+					"firstname": "Ada",
+					"hs_object_id": "272831664971",
+					"lastmodifieddate": "2026-12-29T13:47:24.680Z",
+					"lastname": "Lovelace"
+				},
+				"propertiesWithHistory": {
+					"firstname": [
+						{
+							"value": "Ada",
+							"timestamp": "2026-12-29T13:47:24.680Z",
+							"sourceType": "INTEGRATION",
+							"sourceId": "69389112"
+						}
+					]
+				},
+				"createdAt": "2026-12-29T13:47:24.680Z",
+				"updatedAt": "2026-12-29T13:47:24.680Z",
+				"archived": false,
+				"url": "https://app.hubspot.com/contacts/*******/record/0-1/272831664971"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.hubapi.com/crm/v3/objects/contacts/ada%40go-api-libs-record.example.com?idProperty=email",
+			"header": {
+				"Authorization": "Bearer **************",
+				"User-Agent": "Contacts"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Access-Control-Allow-Credentials": "false",
+				"Cf-Cache-Status": "DYNAMIC",
+				"Cf-Ray": "a71941aa4a2be255-ORD",
+				"Content-Type": "application/json;charset=utf-8",
+				"Date": "Tue, 29 Dec 2026 13:47:25 GMT",
+				"Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+				"Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=pihVibwboXqw2jdA5sAOcZi3uji7k4H9V9M%2Ba5V4aQ7fdYicpqvm7TAw5pQFuNoYh6MKVPM5RJAtp6y6WZWI5qPgI%2B6N4l8%2BhD5VGiW9p2irWdgQ1%2FoEotYHqs9TVj06\"}]}",
+				"Server": "cloudflare",
+				"Server-Timing": "hcid;desc=\"01a2c20e-46ad-700c-a224-3f9ab35ddc68\", cfr;desc=\"a71941aa8936e7f9-IAD\"",
+				"Set-Cookie": "******************************************************************************************************************************************************************************************************************************************************************************************************************************",
+				"Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+				"Vary": "origin, accept-encoding",
+				"X-Hubspot-Correlation-Id": "01a2c20e-46ad-700c-a224-3f9ab35ddc68",
+				"X-Hubspot-Ratelimit-Daily": "250000",
+				"X-Hubspot-Ratelimit-Daily-Remaining": "249938",
+				"X-Hubspot-Ratelimit-Interval-Milliseconds": "10000",
+				"X-Hubspot-Ratelimit-Max": "100",
+				"X-Hubspot-Ratelimit-Remaining": "94",
+				"X-Hubspot-Ratelimit-Secondly": "10",
+				"X-Hubspot-Ratelimit-Secondly-Remaining": "9"
+			},
+			"body": {
+				"id": "272831664971",
+				"properties": {
+					"createdate": "2026-12-29T13:47:24.680Z",
+					"email": "john.doe@example.com",
+					"firstname": "Ada",
+					"hs_object_id": "272831664971",
+					"lastmodifieddate": "2026-12-29T13:47:24.680Z",
+					"lastname": "Lovelace"
+				},
+				"createdAt": "2026-12-29T13:47:24.680Z",
+				"updatedAt": "2026-12-29T13:47:24.680Z",
+				"archived": false,
+				"url": "https://app.hubspot.com/contacts/*******/record/0-1/272831664971"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.hubapi.com/crm/v3/objects/contacts/1",
+			"header": {
+				"Authorization": "Bearer **************",
+				"User-Agent": "Contacts"
+			}
+		},
+		"response": {
+			"statusCode": 404,
+			"header": {
+				"Access-Control-Allow-Credentials": "false",
+				"Cache-Control": "must-revalidate,no-cache,no-store",
+				"Cf-Cache-Status": "DYNAMIC",
+				"Cf-Ray": "a71941ab2abbe255-ORD",
+				"Content-Type": "text/html;charset=iso-8859-1",
+				"Date": "Tue, 29 Dec 2026 13:47:25 GMT",
+				"Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+				"Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=3QqzeVTngJv%2Ft1udNGQR6vf6jugRCsFFVoLpR%2F%2BuYxvdcWisJgDPJEUfoYzrDHkuLG8zXARrioqbtTQ3lBdM7IZR2G2lx4v%2FfwW7buY%2B3griYbED75aPrM5kCxy8CBnf\"}]}",
+				"Server": "cloudflare",
+				"Server-Timing": "hcid;desc=\"01a2c20e-473b-784a-b3db-911c75d5ab50\", cfr;desc=\"a71941ab69e1e7f9-IAD\"",
+				"Set-Cookie": "*******************************************************************************************************************************************************************************************************************************************************************************************************************************",
+				"Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+				"Vary": "origin",
+				"X-Hubspot-Correlation-Id": "01a2c20e-473b-784a-b3db-911c75d5ab50",
+				"X-Hubspot-Notfound": "true",
+				"X-Hubspot-Ratelimit-Daily": "250000",
+				"X-Hubspot-Ratelimit-Daily-Remaining": "249937",
+				"X-Hubspot-Ratelimit-Interval-Milliseconds": "10000",
+				"X-Hubspot-Ratelimit-Max": "100",
+				"X-Hubspot-Ratelimit-Remaining": "93",
+				"X-Hubspot-Ratelimit-Secondly": "10",
+				"X-Hubspot-Ratelimit-Secondly-Remaining": "9"
+			},
+			"body": "<html>\n<head>\n<meta http-equiv=\"Content-Type\" content=\"text/html;charset=utf-8\"/>\n<title>Error 404 Not Found</title>\n</head>\n<body><h2>HTTP ERROR 404</h2>\n<p>Resource not found</p>\n</body>\n</html>\n"
+		}
+	},
+	{
+		"request": {
+			"method": "PATCH",
+			"url": "https://api.hubapi.com/crm/v3/objects/contacts/272831664971",
+			"header": {
+				"Authorization": "Bearer **************",
+				"Content-Type": "application/json",
+				"User-Agent": "Contacts"
+			},
+			"body": {
+				"properties": {
+					"jobtitle": "Analyst"
+				}
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Access-Control-Allow-Credentials": "false",
+				"Cf-Cache-Status": "DYNAMIC",
+				"Cf-Ray": "a71941ac1b60e255-ORD",
+				"Content-Type": "application/json;charset=utf-8",
+				"Date": "Tue, 29 Dec 2026 13:47:25 GMT",
+				"Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+				"Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=UKlztU79PmdY87k%2FphMMS5VCmo9H4NxS1ecDiYWoE%2FAkYoCq%2BZKcY3z4cquiSg5R4%2FvLEmy0kMjjM6OyaeN7Tq3orQz3FdvgukVvkaM0FEnZ7tJMexK8J%2Be%2Fc80IW9JD\"}]}",
+				"Server": "cloudflare",
+				"Server-Timing": "hcid;desc=\"01a2c20e-47cd-78e0-be53-fe0a06d2dc7b\", cfr;desc=\"a71941ac5aaae7f9-IAD\"",
+				"Set-Cookie": "*******************************************************************************************************************************************************************************************************************************************************************************************************************************",
+				"Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+				"Vary": "origin, accept-encoding",
+				"X-Hubspot-Correlation-Id": "01a2c20e-47cd-78e0-be53-fe0a06d2dc7b",
+				"X-Hubspot-Ratelimit-Daily": "250000",
+				"X-Hubspot-Ratelimit-Daily-Remaining": "249936",
+				"X-Hubspot-Ratelimit-Interval-Milliseconds": "10000",
+				"X-Hubspot-Ratelimit-Max": "100",
+				"X-Hubspot-Ratelimit-Remaining": "92",
+				"X-Hubspot-Ratelimit-Secondly": "10",
+				"X-Hubspot-Ratelimit-Secondly-Remaining": "9"
+			},
+			"body": {
+				"id": "272831664971",
+				"properties": {
+					"createdate": "2026-12-29T13:47:24.680Z",
+					"hs_is_contact": "true",
+					"hs_is_unworked": "true",
+					"hs_object_id": "272831664971",
+					"hs_object_source": "INTEGRATION",
+					"hs_object_source_id": "********",
+					"hs_object_source_label": "INTEGRATION",
+					"hs_pipeline": "contacts-lifecycle-pipeline",
+					"hs_v2_date_entered_current_stage": "2026-12-29T13:47:24.680Z",
+					"hs_v2_time_in_current_stage": "2026-12-29T13:47:24.680Z",
+					"jobtitle": "Analyst",
+					"lastmodifieddate": "2026-12-29T13:47:25.560Z",
+					"lifecyclestage": "lead"
+				},
+				"createdAt": "2026-12-29T13:47:24.680Z",
+				"updatedAt": "2026-12-29T13:47:25.560Z",
+				"archived": false,
+				"url": "https://app.hubspot.com/contacts/*******/record/0-1/272831664971"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "POST",
+			"url": "https://api.hubapi.com/crm/v3/objects/contacts/batch/create",
+			"header": {
+				"Authorization": "Bearer **************",
+				"Content-Type": "application/json",
+				"User-Agent": "Contacts"
+			},
+			"body": {
+				"inputs": [
+					{
+						"associations": [],
+						"properties": {
+							"email": "john.doe@example.com",
+							"firstname": "Charles"
+						}
+					},
+					{
+						"associations": [],
+						"properties": {
+							"email": "john.doe@example.com",
+							"firstname": "Mary"
+						}
+					}
+				]
+			}
+		},
+		"response": {
+			"statusCode": 201,
+			"header": {
+				"Access-Control-Allow-Credentials": "false",
+				"Cf-Cache-Status": "DYNAMIC",
+				"Cf-Ray": "a71941aead1fe255-ORD",
+				"Content-Type": "application/json;charset=utf-8",
+				"Date": "Tue, 29 Dec 2026 13:47:27 GMT",
+				"Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+				"Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=iRIPtArLBjJ687ckgpPSUN4IIy%2BjoiP9vZfDLUaoWA8LUQ%2FqiEtYegc1JjXn%2BLUtgcgioCSb36M9rcDuVaIS99u6DW7BziLxucGrIkru%2FvwhO46gvruoW6Qz2gntLdQ7\"}]}",
+				"Server": "cloudflare",
+				"Server-Timing": "hcid;desc=\"01a2c20e-496c-7863-a6be-dac7206d0040\", cfr;desc=\"a71941aeee8c45e6-IAD\"",
+				"Set-Cookie": "*******************************************************************************************************************************************************************************************************************************************************************************************************************************",
+				"Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+				"Vary": "origin, accept-encoding",
+				"X-Hubspot-Correlation-Id": "01a2c20e-496c-7863-a6be-dac7206d0040",
+				"X-Hubspot-Ratelimit-Daily": "250000",
+				"X-Hubspot-Ratelimit-Daily-Remaining": "249935",
+				"X-Hubspot-Ratelimit-Interval-Milliseconds": "10000",
+				"X-Hubspot-Ratelimit-Max": "100",
+				"X-Hubspot-Ratelimit-Remaining": "91",
+				"X-Hubspot-Ratelimit-Secondly": "10",
+				"X-Hubspot-Ratelimit-Secondly-Remaining": "9"
+			},
+			"body": {
+				"completedAt": "2026-12-29T13:47:27.137Z",
+				"status": "COMPLETE",
+				"startedAt": "2026-12-29T13:47:25.946Z",
+				"results": [
+					{
+						"id": "272831703056",
+						"properties": {
+							"createdate": "2026-12-29T13:47:25.965Z",
+							"email": "john.doe@example.com",
+							"firstname": "Charles",
+							"hs_all_contact_vids": "272831703056",
+							"hs_associated_target_accounts": "0",
+							"hs_content_membership_email": "john.doe@example.com",
+							"hs_currently_enrolled_in_prospecting_agent": "false",
+							"hs_email_domain": "go-api-libs-record.example.com",
+							"hs_full_name_or_email": "Charles",
+							"hs_is_contact": "true",
+							"hs_is_unworked": "true",
+							"hs_membership_has_accessed_private_content": "0",
+							"hs_normalized_email": "john.doe@example.com",
+							"hs_num_active_contracts": "0",
+							"hs_num_associated_open_deals": "0",
+							"hs_object_id": "272831703056",
+							"hs_object_source": "INTEGRATION",
+							"hs_object_source_id": "********",
+							"hs_object_source_label": "INTEGRATION",
+							"hs_pipeline": "contacts-lifecycle-pipeline",
+							"hs_prospecting_agent_actively_enrolled_count": "0",
+							"hs_prospecting_agent_total_enrolled_count": "0",
+							"hs_registered_member": "0",
+							"hs_sequences_actively_enrolled_count": "0",
+							"hs_v2_date_entered_current_stage": "2026-12-29T13:47:25.965Z",
+							"hs_v2_time_in_current_stage": "2026-12-29T13:47:25.965Z",
+							"lastmodifieddate": "2026-12-29T13:47:25.965Z",
+							"lifecyclestage": "lead",
+							"num_notes": "0"
+						},
+						"createdAt": "2026-12-29T13:47:25.965Z",
+						"updatedAt": "2026-12-29T13:47:25.965Z",
+						"archived": false,
+						"url": "https://app.hubspot.com/contacts/*******/record/0-1/272831703056"
+					},
+					{
+						"id": "272831703057",
+						"properties": {
+							"createdate": "2026-12-29T13:47:25.965Z",
+							"email": "john.doe@example.com",
+							"firstname": "Mary",
+							"hs_all_contact_vids": "272831703057",
+							"hs_associated_target_accounts": "0",
+							"hs_content_membership_email": "john.doe@example.com",
+							"hs_currently_enrolled_in_prospecting_agent": "false",
+							"hs_email_domain": "go-api-libs-record.example.com",
+							"hs_full_name_or_email": "Mary",
+							"hs_is_contact": "true",
+							"hs_is_unworked": "true",
+							"hs_membership_has_accessed_private_content": "0",
+							"hs_normalized_email": "john.doe@example.com",
+							"hs_num_active_contracts": "0",
+							"hs_num_associated_open_deals": "0",
+							"hs_object_id": "272831703057",
+							"hs_object_source": "INTEGRATION",
+							"hs_object_source_id": "********",
+							"hs_object_source_label": "INTEGRATION",
+							"hs_pipeline": "contacts-lifecycle-pipeline",
+							"hs_prospecting_agent_actively_enrolled_count": "0",
+							"hs_prospecting_agent_total_enrolled_count": "0",
+							"hs_registered_member": "0",
+							"hs_sequences_actively_enrolled_count": "0",
+							"hs_v2_date_entered_current_stage": "2026-12-29T13:47:25.965Z",
+							"hs_v2_time_in_current_stage": "2026-12-29T13:47:25.965Z",
+							"lastmodifieddate": "2026-12-29T13:47:25.965Z",
+							"lifecyclestage": "lead",
+							"num_notes": "0"
+						},
+						"createdAt": "2026-12-29T13:47:25.965Z",
+						"updatedAt": "2026-12-29T13:47:25.965Z",
+						"archived": false,
+						"url": "https://app.hubspot.com/contacts/*******/record/0-1/272831703057"
+					}
+				]
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "POST",
+			"url": "https://api.hubapi.com/crm/v3/objects/contacts/batch/read",
+			"header": {
+				"Authorization": "Bearer **************",
+				"Content-Type": "application/json",
+				"User-Agent": "Contacts"
+			},
+			"body": {
+				"inputs": [
+					{
+						"id": "272831703056"
+					},
+					{
+						"id": "272831703057"
+					}
+				],
+				"properties": [
+					"email",
+					"firstname"
+				],
+				"propertiesWithHistory": []
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Access-Control-Allow-Credentials": "false",
+				"Cf-Cache-Status": "DYNAMIC",
+				"Cf-Ray": "a71941b7bbb5e255-ORD",
+				"Content-Type": "application/json;charset=utf-8",
+				"Date": "Tue, 29 Dec 2026 13:47:27 GMT",
+				"Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+				"Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=SQkrtTEp29rdPT3xCU9qkaFDOcfog1d0oqx9Ksb8BMTaT3TzPGzPR50b4Wy5xUr5y0V0NbyPDA3TZVdf8vTp1g7btGLPlnnGZ4NQP8zJj8%2FOYlKngb17Nyz%2B%2FK4AB3W6\"}]}",
+				"Server": "cloudflare",
+				"Server-Timing": "hcid;desc=\"01a2c20e-4f15-7e05-a5b1-7f787582e109\", cfr;desc=\"a71941b7f87a90f0-IAD\"",
+				"Set-Cookie": "*******************************************************************************************************************************************************************************************************************************************************************************************************************************",
+				"Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+				"Vary": "origin, accept-encoding",
+				"X-Hubspot-Correlation-Id": "01a2c20e-4f15-7e05-a5b1-7f787582e109",
+				"X-Hubspot-Ratelimit-Daily": "250000",
+				"X-Hubspot-Ratelimit-Daily-Remaining": "249934",
+				"X-Hubspot-Ratelimit-Interval-Milliseconds": "10000",
+				"X-Hubspot-Ratelimit-Max": "100",
+				"X-Hubspot-Ratelimit-Remaining": "91",
+				"X-Hubspot-Ratelimit-Secondly": "10",
+				"X-Hubspot-Ratelimit-Secondly-Remaining": "9"
+			},
+			"body": {
+				"completedAt": "2026-12-29T13:47:27.411Z",
+				"status": "COMPLETE",
+				"startedAt": "2026-12-29T13:47:27.393Z",
+				"results": [
+					{
+						"id": "272831703057",
+						"properties": {
+							"createdate": "2026-12-29T13:47:25.965Z",
+							"email": "john.doe@example.com",
+							"firstname": "Mary",
+							"hs_object_id": "272831703057",
+							"lastmodifieddate": "2026-12-29T13:47:25.965Z"
+						},
+						"createdAt": "2026-12-29T13:47:25.965Z",
+						"updatedAt": "2026-12-29T13:47:25.965Z",
+						"archived": false,
+						"url": "https://app.hubspot.com/contacts/*******/record/0-1/272831703057"
+					},
+					{
+						"id": "272831703056",
+						"properties": {
+							"createdate": "2026-12-29T13:47:25.965Z",
+							"email": "john.doe@example.com",
+							"firstname": "Charles",
+							"hs_object_id": "272831703056",
+							"lastmodifieddate": "2026-12-29T13:47:25.965Z"
+						},
+						"createdAt": "2026-12-29T13:47:25.965Z",
+						"updatedAt": "2026-12-29T13:47:25.965Z",
+						"archived": false,
+						"url": "https://app.hubspot.com/contacts/*******/record/0-1/272831703056"
+					}
+				]
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "POST",
+			"url": "https://api.hubapi.com/crm/v3/objects/contacts/batch/update",
+			"header": {
+				"Authorization": "Bearer **************",
+				"Content-Type": "application/json",
+				"User-Agent": "Contacts"
+			},
+			"body": {
+				"inputs": [
+					{
+						"id": "272831703056",
+						"properties": {
+							"lastname": "Babbage"
+						}
+					},
+					{
+						"id": "272831703057",
+						"properties": {
+							"lastname": "Somerville"
+						}
+					}
+				]
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Access-Control-Allow-Credentials": "false",
+				"Cf-Cache-Status": "DYNAMIC",
+				"Cf-Ray": "a71941b8ac8fe255-ORD",
+				"Content-Type": "application/json;charset=utf-8",
+				"Date": "Tue, 29 Dec 2026 13:47:27 GMT",
+				"Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+				"Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=3Jzu3LJ%2FqLkL8A6HgFwBPkxhUocTDHWiLVKNCz5OwiXowA8vWnw2E8GoHuPaKfqQoLx3ClsVWdABqf3WtA0Idx6bT%2Bpjno4%2B75mG2yBwOmmYoof9htL5M5nzSlo45mXQ\"}]}",
+				"Server": "cloudflare",
+				"Server-Timing": "hcid;desc=\"01a2c20e-4faa-717f-9f19-e0f3054a9837\", cfr;desc=\"a71941b8f8867aad-IAD\"",
+				"Set-Cookie": "******************************************************************************************************************************************************************************************************************************************************************************************************************************",
+				"Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+				"Vary": "origin, accept-encoding",
+				"X-Hubspot-Correlation-Id": "01a2c20e-4faa-717f-9f19-e0f3054a9837",
+				"X-Hubspot-Ratelimit-Daily": "250000",
+				"X-Hubspot-Ratelimit-Daily-Remaining": "249933",
+				"X-Hubspot-Ratelimit-Interval-Milliseconds": "10000",
+				"X-Hubspot-Ratelimit-Max": "100",
+				"X-Hubspot-Ratelimit-Remaining": "90",
+				"X-Hubspot-Ratelimit-Secondly": "10",
+				"X-Hubspot-Ratelimit-Secondly-Remaining": "9"
+			},
+			"body": {
+				"completedAt": "2026-12-29T13:47:27.665Z",
+				"status": "COMPLETE",
+				"startedAt": "2026-12-29T13:47:27.541Z",
+				"results": [
+					{
+						"id": "272831703056",
+						"properties": {
+							"createdate": "2026-12-29T13:47:25.965Z",
+							"email": "john.doe@example.com",
+							"firstname": "Charles",
+							"hs_full_name_or_email": "Charles Babbage",
+							"hs_is_contact": "true",
+							"hs_is_unworked": "true",
+							"hs_object_id": "272831703056",
+							"hs_object_source": "INTEGRATION",
+							"hs_object_source_id": "********",
+							"hs_object_source_label": "INTEGRATION",
+							"hs_pipeline": "contacts-lifecycle-pipeline",
+							"hs_v2_date_entered_current_stage": "2026-12-29T13:47:25.965Z",
+							"hs_v2_time_in_current_stage": "2026-12-29T13:47:25.965Z",
+							"lastmodifieddate": "2026-12-29T13:47:27.557Z",
+							"lastname": "Babbage",
+							"lifecyclestage": "lead"
+						},
+						"createdAt": "2026-12-29T13:47:25.965Z",
+						"updatedAt": "2026-12-29T13:47:27.557Z",
+						"archived": false,
+						"url": "https://app.hubspot.com/contacts/*******/record/0-1/272831703056"
+					},
+					{
+						"id": "272831703057",
+						"properties": {
+							"createdate": "2026-12-29T13:47:25.965Z",
+							"email": "john.doe@example.com",
+							"firstname": "Mary",
+							"hs_full_name_or_email": "Mary Somerville",
+							"hs_is_contact": "true",
+							"hs_is_unworked": "true",
+							"hs_object_id": "272831703057",
+							"hs_object_source": "INTEGRATION",
+							"hs_object_source_id": "********",
+							"hs_object_source_label": "INTEGRATION",
+							"hs_pipeline": "contacts-lifecycle-pipeline",
+							"hs_v2_date_entered_current_stage": "2026-12-29T13:47:25.965Z",
+							"hs_v2_time_in_current_stage": "2026-12-29T13:47:25.965Z",
+							"lastmodifieddate": "2026-12-29T13:47:27.557Z",
+							"lastname": "Somerville",
+							"lifecyclestage": "lead"
+						},
+						"createdAt": "2026-12-29T13:47:25.965Z",
+						"updatedAt": "2026-12-29T13:47:27.557Z",
+						"archived": false,
+						"url": "https://app.hubspot.com/contacts/*******/record/0-1/272831703057"
+					}
+				]
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "POST",
+			"url": "https://api.hubapi.com/crm/v3/objects/contacts/batch/upsert",
+			"header": {
+				"Authorization": "Bearer **************",
+				"Content-Type": "application/json",
+				"User-Agent": "Contacts"
+			},
+			"body": {
+				"inputs": [
+					{
+						"id": "john.doe@example.com",
+						"idProperty": "email",
+						"properties": {
+							"jobtitle": "Astronomer"
+						}
+					},
+					{
+						"id": "john.doe@example.com",
+						"idProperty": "email",
+						"properties": {
+							"firstname": "Grace"
+						}
+					}
+				]
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Access-Control-Allow-Credentials": "false",
+				"Cf-Cache-Status": "DYNAMIC",
+				"Cf-Ray": "a71941ba3d86e255-ORD",
+				"Content-Type": "application/json;charset=utf-8",
+				"Date": "Tue, 29 Dec 2026 13:47:28 GMT",
+				"Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+				"Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=bm%2FXGuPbS%2FIbLO4wZ2KyY1mBk%2BfBxbYa%2ByMOzEhLDfMjHo%2BDWvJg2vFPsG9AD2oMh3LSE9GPcEmquT9qqzes3W7qdn3N32pgqDKLZv%2F20X2YrjEXlvgColvxkN4OV7fJ\"}]}",
+				"Server": "cloudflare",
+				"Server-Timing": "hcid;desc=\"01a2c20e-50af-7d67-825f-7eeccb583b57\", cfr;desc=\"a71941ba8a677aad-IAD\"",
+				"Set-Cookie": "*******************************************************************************************************************************************************************************************************************************************************************************************************************************",
+				"Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+				"Vary": "origin, accept-encoding",
+				"X-Hubspot-Correlation-Id": "01a2c20e-50af-7d67-825f-7eeccb583b57",
+				"X-Hubspot-Ratelimit-Daily": "250000",
+				"X-Hubspot-Ratelimit-Daily-Remaining": "249932",
+				"X-Hubspot-Ratelimit-Interval-Milliseconds": "10000",
+				"X-Hubspot-Ratelimit-Max": "100",
+				"X-Hubspot-Ratelimit-Remaining": "89",
+				"X-Hubspot-Ratelimit-Secondly": "10",
+				"X-Hubspot-Ratelimit-Secondly-Remaining": "8"
+			},
+			"body": {
+				"completedAt": "2026-12-29T13:47:28.211Z",
+				"status": "COMPLETE",
+				"startedAt": "2026-12-29T13:47:27.802Z",
+				"results": [
+					{
+						"id": "272831703057",
+						"properties": {
+							"createdate": "2026-12-29T13:47:25.965Z",
+							"hs_is_contact": "true",
+							"hs_is_unworked": "true",
+							"hs_object_id": "272831703057",
+							"hs_object_source": "INTEGRATION",
+							"hs_object_source_id": "********",
+							"hs_object_source_label": "INTEGRATION",
+							"hs_pipeline": "contacts-lifecycle-pipeline",
+							"hs_v2_date_entered_current_stage": "2026-12-29T13:47:25.965Z",
+							"hs_v2_time_in_current_stage": "2026-12-29T13:47:25.965Z",
+							"jobtitle": "Astronomer",
+							"lastmodifieddate": "2026-12-29T13:47:27.817Z",
+							"lifecyclestage": "lead"
+						},
+						"createdAt": "2026-12-29T13:47:25.965Z",
+						"updatedAt": "2026-12-29T13:47:27.817Z",
+						"archived": false,
+						"url": "https://app.hubspot.com/contacts/*******/record/0-1/272831703057",
+						"new": false
+					},
+					{
+						"id": "272831827344",
+						"properties": {
+							"createdate": "2026-12-29T13:47:27.817Z",
+							"email": "john.doe@example.com",
+							"firstname": "Grace",
+							"hs_all_contact_vids": "272831827344",
+							"hs_associated_target_accounts": "0",
+							"hs_content_membership_email": "john.doe@example.com",
+							"hs_currently_enrolled_in_prospecting_agent": "false",
+							"hs_email_domain": "go-api-libs-record.example.com",
+							"hs_full_name_or_email": "Grace",
+							"hs_is_contact": "true",
+							"hs_is_unworked": "true",
+							"hs_membership_has_accessed_private_content": "0",
+							"hs_normalized_email": "john.doe@example.com",
+							"hs_num_active_contracts": "0",
+							"hs_num_associated_open_deals": "0",
+							"hs_object_id": "272831827344",
+							"hs_object_source": "INTEGRATION",
+							"hs_object_source_id": "********",
+							"hs_object_source_label": "INTEGRATION",
+							"hs_pipeline": "contacts-lifecycle-pipeline",
+							"hs_prospecting_agent_actively_enrolled_count": "0",
+							"hs_prospecting_agent_total_enrolled_count": "0",
+							"hs_registered_member": "0",
+							"hs_sequences_actively_enrolled_count": "0",
+							"hs_v2_date_entered_current_stage": "2026-12-29T13:47:27.817Z",
+							"hs_v2_time_in_current_stage": "2026-12-29T13:47:27.817Z",
+							"lastmodifieddate": "2026-12-29T13:47:27.817Z",
+							"lifecyclestage": "lead",
+							"num_notes": "0"
+						},
+						"createdAt": "2026-12-29T13:47:27.817Z",
+						"updatedAt": "2026-12-29T13:47:27.817Z",
+						"archived": false,
+						"url": "https://app.hubspot.com/contacts/*******/record/0-1/272831827344",
+						"new": true
+					}
+				]
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "POST",
+			"url": "https://api.hubapi.com/crm/v3/objects/contacts/search",
+			"header": {
+				"Authorization": "Bearer **************",
+				"Content-Type": "application/json",
+				"User-Agent": "Contacts"
+			},
+			"body": {
+				"after": "",
+				"filterGroups": [
+					{
+						"filters": [
+							{
+								"operator": "CONTAINS_TOKEN",
+								"propertyName": "email",
+								"value": "*@go-api-libs-record.example.com"
+							}
+						]
+					}
+				],
+				"limit": 10,
+				"properties": [
+					"email",
+					"firstname",
+					"lastname"
+				],
+				"sorts": [
+					"email"
+				]
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Access-Control-Allow-Credentials": "false",
+				"Cf-Cache-Status": "DYNAMIC",
+				"Cf-Ray": "a71941bdaf94e255-ORD",
+				"Content-Length": "24",
+				"Content-Type": "application/json;charset=utf-8",
+				"Date": "Tue, 29 Dec 2026 13:47:28 GMT",
+				"Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+				"Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=0YKc%2Fhph%2Fy921B8cbqU%2Bm0SfMKJEJN3Cvwi%2Bl6gjtOye7Fbw20D9olLMK20SyArVAj0rlHehcVY80F6qdeRAMkb6qYoLMTJJ6PdeFA8WUURdqPLO42mszywgOTILDqf8\"}]}",
+				"Server": "cloudflare",
+				"Server-Timing": "hcid;desc=\"01a2c20e-52ce-789b-a482-c35b0e945ee0\", cfr;desc=\"a71941bdeb9145e6-IAD\"",
+				"Set-Cookie": "*******************************************************************************************************************************************************************************************************************************************************************************************************************************",
+				"Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+				"Vary": "origin",
+				"X-Content-Type-Options": "nosniff",
+				"X-Hubspot-Correlation-Id": "01a2c20e-52ce-789b-a482-c35b0e945ee0",
+				"X-Hubspot-Ratelimit-Daily": "250000",
+				"X-Hubspot-Ratelimit-Daily-Remaining": "249931"
+			},
+			"body": {
+				"total": 0,
+				"results": []
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "POST",
+			"url": "https://api.hubapi.com/crm/v3/objects/contacts/search",
+			"header": {
+				"Authorization": "Bearer **************",
+				"Content-Type": "application/json",
+				"User-Agent": "Contacts"
+			},
+			"body": {
+				"after": "",
+				"filterGroups": [
+					{
+						"filters": [
+							{
+								"operator": "CONTAINS_TOKEN",
+								"propertyName": "email",
+								"value": "*@go-api-libs-record.example.com"
+							}
+						]
+					}
+				],
+				"limit": 10,
+				"properties": [
+					"email",
+					"firstname",
+					"lastname"
+				],
+				"sorts": [
+					"email"
+				]
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Access-Control-Allow-Credentials": "false",
+				"Cf-Cache-Status": "DYNAMIC",
+				"Cf-Ray": "a71941de0dbae255-ORD",
+				"Content-Type": "application/json;charset=utf-8",
+				"Date": "Tue, 29 Dec 2026 13:47:33 GMT",
+				"Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+				"Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=JchPKmJlB6VxrN58wSeja1YV1mp5ido%2BjDyF38o7CVGyyG7zsNfLrLVg80rdN6f%2BkcpXXeMPndNTw9exSE0Nt%2FZjOcFfOFVv10qTcNb5ofDc2QingyZs1AZZm3gESOGX\"}]}",
+				"Server": "cloudflare",
+				"Server-Timing": "hcid;desc=\"01a2c20e-6708-7a9a-8fff-1e689bbebfc2\", cfr;desc=\"a71941de494289fd-IAD\"",
+				"Set-Cookie": "*******************************************************************************************************************************************************************************************************************************************************************************************************************************",
+				"Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+				"Vary": "origin, accept-encoding",
+				"X-Content-Type-Options": "nosniff",
+				"X-Hubspot-Correlation-Id": "01a2c20e-6708-7a9a-8fff-1e689bbebfc2",
+				"X-Hubspot-Ratelimit-Daily": "250000",
+				"X-Hubspot-Ratelimit-Daily-Remaining": "249930"
+			},
+			"body": {
+				"total": 1,
+				"results": [
+					{
+						"id": "272831664971",
+						"properties": {
+							"createdate": "2026-12-29T13:47:24.680Z",
+							"email": "john.doe@example.com",
+							"firstname": "Ada",
+							"hs_object_id": "272831664971",
+							"lastmodifieddate": "2026-12-29T13:47:31.766Z",
+							"lastname": "Lovelace"
+						},
+						"createdAt": "2026-12-29T13:47:24.680Z",
+						"updatedAt": "2026-12-29T13:47:31.766Z",
+						"archived": false,
+						"url": "https://app.hubspot.com/contacts/*******/record/0-1/272831664971"
+					}
+				]
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "POST",
+			"url": "https://api.hubapi.com/crm/v3/objects/contacts/search",
+			"header": {
+				"Authorization": "Bearer **************",
+				"Content-Type": "application/json",
+				"User-Agent": "Contacts"
+			},
+			"body": {
+				"after": "",
+				"filterGroups": [
+					{
+						"filters": [
+							{
+								"operator": "CONTAINS_TOKEN",
+								"propertyName": "email",
+								"value": "*@go-api-libs-record.example.com"
+							}
+						]
+					}
+				],
+				"limit": 10,
+				"properties": [
+					"email",
+					"firstname",
+					"lastname"
+				],
+				"sorts": [
+					"email"
+				]
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Access-Control-Allow-Credentials": "false",
+				"Cf-Cache-Status": "DYNAMIC",
+				"Cf-Ray": "a71941fe5ef6e255-ORD",
+				"Content-Type": "application/json;charset=utf-8",
+				"Date": "Tue, 29 Dec 2026 13:47:38 GMT",
+				"Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+				"Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=%2FEQFXltAEiW7rEjv7UYx2719ViuG1%2F079GPpn5qzJa8NX3apuf3C50YhGo2oPLc9k7KnjAeR9I45j1Kp4FuHWFF8e80Ap2TyhFzbqxYW0B1keDCP7HF1csVzjh8SH%2Fw6\"}]}",
+				"Server": "cloudflare",
+				"Server-Timing": "hcid;desc=\"01a2c20e-7b3c-7090-9cdb-042d6bc42528\", cfr;desc=\"a71941fe99f789fd-IAD\"",
+				"Set-Cookie": "******************************************************************************************************************************************************************************************************************************************************************************************************************************",
+				"Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+				"Vary": "origin, accept-encoding",
+				"X-Content-Type-Options": "nosniff",
+				"X-Hubspot-Correlation-Id": "01a2c20e-7b3c-7090-9cdb-042d6bc42528",
+				"X-Hubspot-Ratelimit-Daily": "250000",
+				"X-Hubspot-Ratelimit-Daily-Remaining": "249929"
+			},
+			"body": {
+				"total": 4,
+				"results": [
+					{
+						"id": "272831664971",
+						"properties": {
+							"createdate": "2026-12-29T13:47:24.680Z",
+							"email": "john.doe@example.com",
+							"firstname": "Ada",
+							"hs_object_id": "272831664971",
+							"lastmodifieddate": "2026-12-29T13:47:31.766Z",
+							"lastname": "Lovelace"
+						},
+						"createdAt": "2026-12-29T13:47:24.680Z",
+						"updatedAt": "2026-12-29T13:47:31.766Z",
+						"archived": false,
+						"url": "https://app.hubspot.com/contacts/*******/record/0-1/272831664971"
+					},
+					{
+						"id": "272831703056",
+						"properties": {
+							"createdate": "2026-12-29T13:47:25.965Z",
+							"email": "john.doe@example.com",
+							"firstname": "Charles",
+							"hs_object_id": "272831703056",
+							"lastmodifieddate": "2026-12-29T13:47:31.714Z",
+							"lastname": "Babbage"
+						},
+						"createdAt": "2026-12-29T13:47:25.965Z",
+						"updatedAt": "2026-12-29T13:47:31.714Z",
+						"archived": false,
+						"url": "https://app.hubspot.com/contacts/*******/record/0-1/272831703056"
+					},
+					{
+						"id": "272831827344",
+						"properties": {
+							"createdate": "2026-12-29T13:47:27.817Z",
+							"email": "john.doe@example.com",
+							"firstname": "Grace",
+							"hs_object_id": "272831827344",
+							"lastmodifieddate": "2026-12-29T13:47:29.322Z",
+							"lastname": null
+						},
+						"createdAt": "2026-12-29T13:47:27.817Z",
+						"updatedAt": "2026-12-29T13:47:29.322Z",
+						"archived": false,
+						"url": "https://app.hubspot.com/contacts/*******/record/0-1/272831827344"
+					},
+					{
+						"id": "272831703057",
+						"properties": {
+							"createdate": "2026-12-29T13:47:25.965Z",
+							"email": "john.doe@example.com",
+							"firstname": "Mary",
+							"hs_object_id": "272831703057",
+							"lastmodifieddate": "2026-12-29T13:47:31.714Z",
+							"lastname": "Somerville"
+						},
+						"createdAt": "2026-12-29T13:47:25.965Z",
+						"updatedAt": "2026-12-29T13:47:31.714Z",
+						"archived": false,
+						"url": "https://app.hubspot.com/contacts/*******/record/0-1/272831703057"
+					}
+				]
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "POST",
+			"url": "https://api.hubapi.com/crm/v3/objects/contacts/merge",
+			"header": {
+				"Authorization": "Bearer **************",
+				"Content-Type": "application/json",
+				"User-Agent": "Contacts"
+			},
+			"body": {
+				"objectIdToMerge": "272831703057",
+				"primaryObjectId": "272831703056"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Access-Control-Allow-Credentials": "false",
+				"Cf-Cache-Status": "DYNAMIC",
+				"Cf-Ray": "a71941ff6fc1e255-ORD",
+				"Content-Type": "application/json;charset=utf-8",
+				"Date": "Tue, 29 Dec 2026 13:47:39 GMT",
+				"Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+				"Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=EQo3a0rnxl3qdSuQ2AFo1CzPa9RmI71lFONmPpLAwzjtVfzqpct5tr3AojWvlw6Q%2FVxS8AmOjksDGNjN7KTd26uorRp%2ByfB%2FgTI9u3aXhHDCw0eDe0HB1R3ep2ydoZSt\"}]}",
+				"Server": "cloudflare",
+				"Server-Timing": "hcid;desc=\"01a2c20e-7beb-7aed-8d86-bcaf0d2dbcb7\", cfr;desc=\"a71941ffba4d89fd-IAD\"",
+				"Set-Cookie": "*******************************************************************************************************************************************************************************************************************************************************************************************************************************",
+				"Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+				"Vary": "origin, accept-encoding",
+				"X-Hubspot-Correlation-Id": "01a2c20e-7beb-7aed-8d86-bcaf0d2dbcb7",
+				"X-Hubspot-Ratelimit-Daily": "250000",
+				"X-Hubspot-Ratelimit-Daily-Remaining": "249928",
+				"X-Hubspot-Ratelimit-Interval-Milliseconds": "10000",
+				"X-Hubspot-Ratelimit-Max": "100",
+				"X-Hubspot-Ratelimit-Remaining": "98",
+				"X-Hubspot-Ratelimit-Secondly": "10",
+				"X-Hubspot-Ratelimit-Secondly-Remaining": "9"
+			},
+			"body": {
+				"id": "272827951397",
+				"properties": {
+					"createdate": "2026-12-29T13:47:25.965Z",
+					"days_to_close": "",
+					"email": "john.doe@example.com",
+					"firstname": "Charles",
+					"hs_additional_emails": "",
+					"hs_all_contact_vids": "272831703056",
+					"hs_associated_target_accounts": "0",
+					"hs_calculated_merged_vids": "272831703057:1798552058908;272831703056:1798552058908",
+					"hs_content_membership_email": "john.doe@example.com",
+					"hs_count_is_unworked": "",
+					"hs_count_is_worked": "",
+					"hs_currently_enrolled_in_prospecting_agent": "false",
+					"hs_email_domain": "go-api-libs-record.example.com",
+					"hs_full_name_or_email": "Charles Babbage",
+					"hs_is_unworked": "true",
+					"hs_membership_has_accessed_private_content": "0",
+					"hs_merged_object_ids": "272831703057;272831703056",
+					"hs_normalized_email": "john.doe@example.com",
+					"hs_num_active_contracts": "0",
+					"hs_num_associated_open_deals": "0",
+					"hs_object_id": "272827951397",
+					"hs_object_source": "INTEGRATION",
+					"hs_object_source_detail_1": "******",
+					"hs_object_source_detail_2": "",
+					"hs_object_source_detail_3": "",
+					"hs_object_source_id": "********",
+					"hs_object_source_label": "INTEGRATION",
+					"hs_object_source_user_id": "",
+					"hs_pipeline": "contacts-lifecycle-pipeline",
+					"hs_prospecting_agent_actively_enrolled_count": "0",
+					"hs_prospecting_agent_total_enrolled_count": "0",
+					"hs_registered_member": "0",
+					"hs_sequences_actively_enrolled_count": "0",
+					"hs_sequences_is_enrolled": "",
+					"hs_time_between_contact_creation_and_deal_close": "",
+					"hs_time_between_contact_creation_and_deal_creation": "",
+					"hs_time_to_move_from_lead_to_customer": "",
+					"hs_v2_date_entered_current_stage": "2026-12-29T13:47:25.965Z",
+					"hs_v2_date_entered_lead": "2026-12-29T13:47:25.965Z",
+					"hs_v2_time_in_current_stage": "2026-12-29T13:47:25.965Z",
+					"jobtitle": "Astronomer",
+					"lastmodifieddate": "2026-12-29T13:47:38.908Z",
+					"lastname": "Babbage",
+					"lifecyclestage": "lead",
+					"num_conversion_events": "0",
+					"num_notes": "0",
+					"num_unique_conversion_events": "0"
+				},
+				"createdAt": "2026-12-29T13:47:25.965Z",
+				"updatedAt": "2026-12-29T13:47:38.908Z",
+				"archived": false,
+				"url": "https://app.hubspot.com/contacts/*******/record/0-1/272827951397"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "DELETE",
+			"url": "https://api.hubapi.com/crm/v3/objects/contacts/272831703056",
+			"header": {
+				"Authorization": "Bearer **************",
+				"User-Agent": "Contacts"
+			}
+		},
+		"response": {
+			"statusCode": 204,
+			"header": {
+				"Access-Control-Allow-Credentials": "false",
+				"Cf-Cache-Status": "DYNAMIC",
+				"Cf-Ray": "a71942026a18e255-ORD",
+				"Date": "Tue, 29 Dec 2026 13:47:39 GMT",
+				"Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+				"Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Zf5Wg3yiMupchjeRx%2Boh4O430yYYoZfGfLEE0YnGn54k6MHMq%2FGb1T%2BauREIG2XWwOhoY46FJyxI%2BPV3xJAvtuhO6HgyZcPc4odPrplpVl0aUlfr3euR%2FR0f6xbfkQHa\"}]}",
+				"Server": "cloudflare",
+				"Server-Timing": "hcid;desc=\"01a2c20e-7dc5-77f5-8c21-18ec020f3c8d\", cfr;desc=\"a7194202a93ee7f9-IAD\"",
+				"Set-Cookie": "*******************************************************************************************************************************************************************************************************************************************************************************************************************************",
+				"Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+				"Vary": "origin",
+				"X-Hubspot-Correlation-Id": "01a2c20e-7dc5-77f5-8c21-18ec020f3c8d",
+				"X-Hubspot-Ratelimit-Daily": "250000",
+				"X-Hubspot-Ratelimit-Daily-Remaining": "249927",
+				"X-Hubspot-Ratelimit-Interval-Milliseconds": "10000",
+				"X-Hubspot-Ratelimit-Max": "100",
+				"X-Hubspot-Ratelimit-Remaining": "97",
+				"X-Hubspot-Ratelimit-Secondly": "10",
+				"X-Hubspot-Ratelimit-Secondly-Remaining": "9"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.hubapi.com/crm/v3/objects/contacts/272831703056?archived=true",
+			"header": {
+				"Authorization": "Bearer **************",
+				"User-Agent": "Contacts"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Access-Control-Allow-Credentials": "false",
+				"Cf-Cache-Status": "DYNAMIC",
+				"Cf-Ray": "a71942042b7ce255-ORD",
+				"Content-Type": "application/json;charset=utf-8",
+				"Date": "Tue, 29 Dec 2026 13:47:39 GMT",
+				"Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+				"Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=rt1YLepCgM%2Bgz9l1Vc02v8wlU2iJd06hjxns2u1MGjf%2BfqxJVU0bGrPuRblshucgIhkq0rShI14WgUskC1i6sV4qMlWLYSm1avqGIO%2F7sUQxionsMcaOlmgyLC8kNl%2B2\"}]}",
+				"Server": "cloudflare",
+				"Server-Timing": "hcid;desc=\"01a2c20e-7eda-7020-9390-70c0b36d9538\", cfr;desc=\"a71942046a4fe7f9-IAD\"",
+				"Set-Cookie": "******************************************************************************************************************************************************************************************************************************************************************************************************************************",
+				"Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+				"Vary": "origin, accept-encoding",
+				"X-Hubspot-Correlation-Id": "01a2c20e-7eda-7020-9390-70c0b36d9538",
+				"X-Hubspot-Ratelimit-Daily": "250000",
+				"X-Hubspot-Ratelimit-Daily-Remaining": "249926",
+				"X-Hubspot-Ratelimit-Interval-Milliseconds": "10000",
+				"X-Hubspot-Ratelimit-Max": "100",
+				"X-Hubspot-Ratelimit-Remaining": "97",
+				"X-Hubspot-Ratelimit-Secondly": "10",
+				"X-Hubspot-Ratelimit-Secondly-Remaining": "9"
+			},
+			"body": {
+				"id": "272827951397",
+				"properties": {
+					"createdate": "2026-12-29T13:47:25.965Z",
+					"email": "john.doe@example.com",
+					"firstname": "Charles",
+					"hs_object_id": "272827951397",
+					"lastmodifieddate": "2026-12-29T13:47:38.908Z",
+					"lastname": "Babbage"
+				},
+				"createdAt": "2026-12-29T13:47:25.965Z",
+				"updatedAt": "2026-12-29T13:47:38.908Z",
+				"archived": true,
+				"archivedAt": "2026-12-29T13:47:39.364Z",
+				"url": "https://app.hubspot.com/contacts/*******/record/0-1/272827951397"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "POST",
+			"url": "https://api.hubapi.com/crm/v3/objects/contacts/batch/archive",
+			"header": {
+				"Authorization": "Bearer **************",
+				"Content-Type": "application/json",
+				"User-Agent": "Contacts"
+			},
+			"body": {
+				"inputs": [
+					{
+						"id": "272831664971"
+					}
+				]
+			}
+		},
+		"response": {
+			"statusCode": 204,
+			"header": {
+				"Access-Control-Allow-Credentials": "false",
+				"Cf-Cache-Status": "DYNAMIC",
+				"Cf-Ray": "a71942053c4ae255-ORD",
+				"Content-Length": "0",
+				"Date": "Tue, 29 Dec 2026 13:47:39 GMT",
+				"Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+				"Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Y6vvI78kSgdEHrEN5BHxl6VAT%2F5LUmIqDSjdfVrUiXpgB1CskIT2wdXslSOWzQPtjMO0f8RDBowAj%2FP2g9hYq6GhiKDNxSH3Ni8K94bEGjJHU8zCH%2F7y06OLmBpLins3\"}]}",
+				"Server": "cloudflare",
+				"Server-Timing": "hcid;desc=\"01a2c20e-7f82-7896-9680-e66355982770\", cfr;desc=\"a71942057af2dade-IAD\"",
+				"Set-Cookie": "******************************************************************************************************************************************************************************************************************************************************************************************************************************",
+				"Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+				"Vary": "origin",
+				"X-Hubspot-Correlation-Id": "01a2c20e-7f82-7896-9680-e66355982770",
+				"X-Hubspot-Ratelimit-Daily": "250000",
+				"X-Hubspot-Ratelimit-Daily-Remaining": "249925",
+				"X-Hubspot-Ratelimit-Interval-Milliseconds": "10000",
+				"X-Hubspot-Ratelimit-Max": "100",
+				"X-Hubspot-Ratelimit-Remaining": "96",
+				"X-Hubspot-Ratelimit-Secondly": "10",
+				"X-Hubspot-Ratelimit-Secondly-Remaining": "9"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "POST",
+			"url": "https://api.hubapi.com/crm/v3/objects/contacts/gdpr-delete",
+			"header": {
+				"Authorization": "Bearer **************",
+				"Content-Type": "application/json",
+				"User-Agent": "Contacts"
+			},
+			"body": {
+				"idProperty": "email",
+				"objectId": "john.doe@example.com"
+			}
+		},
+		"response": {
+			"statusCode": 204,
+			"header": {
+				"Access-Control-Allow-Credentials": "false",
+				"Cf-Cache-Status": "DYNAMIC",
+				"Cf-Ray": "a7194206cd76e255-ORD",
+				"Content-Length": "0",
+				"Date": "Tue, 29 Dec 2026 13:47:40 GMT",
+				"Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+				"Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=mEWQY%2F7c5VxrQ5UFeJcCb84Ldcge0MzTcRmCwqUQAHo6M%2FmtR0%2B8o3bphe8CwXWTgN%2F13QO0FIIsZQTJ%2BCn%2FeZvNbCp%2BY6vGV%2Bm4qIcsyrjAuIF0dLfkykMPQGniD2D%2B\"}]}",
+				"Server": "cloudflare",
+				"Server-Timing": "hcid;desc=\"01a2c20e-8088-79bb-9754-002c1c8b7aea\", cfr;desc=\"a71942071f477aad-IAD\"",
+				"Set-Cookie": "******************************************************************************************************************************************************************************************************************************************************************************************************************************",
+				"Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+				"Vary": "origin",
+				"X-Hubspot-Correlation-Id": "01a2c20e-8088-79bb-9754-002c1c8b7aea",
+				"X-Hubspot-Ratelimit-Daily": "250000",
+				"X-Hubspot-Ratelimit-Daily-Remaining": "249924",
+				"X-Hubspot-Ratelimit-Interval-Milliseconds": "10000",
+				"X-Hubspot-Ratelimit-Max": "100",
+				"X-Hubspot-Ratelimit-Remaining": "95",
+				"X-Hubspot-Ratelimit-Secondly": "10",
+				"X-Hubspot-Ratelimit-Secondly-Remaining": "9"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "POST",
+			"url": "https://api.hubapi.com/crm/v3/objects/contacts/batch/archive",
+			"header": {
+				"Authorization": "Bearer **************",
+				"Content-Type": "application/json",
+				"User-Agent": "Contacts"
+			},
+			"body": {
+				"inputs": [
+					{
+						"id": "272831664971"
+					},
+					{
+						"id": "272831703056"
+					},
+					{
+						"id": "272831703057"
+					},
+					{
+						"id": "272831703057"
+					},
+					{
+						"id": "272831827344"
+					}
+				]
+			}
+		},
+		"response": {
+			"statusCode": 204,
+			"header": {
+				"Access-Control-Allow-Credentials": "false",
+				"Cf-Cache-Status": "DYNAMIC",
+				"Cf-Ray": "a7194207de31e255-ORD",
+				"Content-Length": "0",
+				"Date": "Tue, 29 Dec 2026 13:47:40 GMT",
+				"Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+				"Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Pz43ekiKcxthDgLxOgiJOZu2%2FqrQ%2BmZV26UiBAW%2F7FKV3hXHtWdlSrNbwbB45VpzQwngu1%2FG%2FiTDVEQaB7dOmy6c7FezGSdpkmtEA%2BRt2QL7sxVHLzOTWjzmIlurlZqu\"}]}",
+				"Server": "cloudflare",
+				"Server-Timing": "hcid;desc=\"01a2c20e-8122-7522-9ae4-b04204955f48\", cfr;desc=\"a71942081dcadade-IAD\"",
+				"Set-Cookie": "******************************************************************************************************************************************************************************************************************************************************************************************************************************",
+				"Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+				"Vary": "origin",
+				"X-Hubspot-Correlation-Id": "01a2c20e-8122-7522-9ae4-b04204955f48",
+				"X-Hubspot-Ratelimit-Daily": "250000",
+				"X-Hubspot-Ratelimit-Daily-Remaining": "249923",
+				"X-Hubspot-Ratelimit-Interval-Milliseconds": "10000",
+				"X-Hubspot-Ratelimit-Max": "100",
+				"X-Hubspot-Ratelimit-Remaining": "94",
+				"X-Hubspot-Ratelimit-Secondly": "10",
+				"X-Hubspot-Ratelimit-Secondly-Remaining": "9"
+			}
+		}
+	}
+]
