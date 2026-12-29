@@ -1967,12 +1967,8 @@
         "schema": {
           "type": "array",
           "items": {
-            "type": "string",
-            "example": "firstname"
-          },
-          "example": [
-            "firstname"
-          ]
+            "type": "string"
+          }
         }
       }
     },
