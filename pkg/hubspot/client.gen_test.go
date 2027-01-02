@@ -1574,6 +1574,8 @@ func TestClient_Interactions(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	c.strict = true // a recording may hold nothing the specification does not know
+
 	if out, err := c.CreateContact(ctx, SimplePublicObjectInputForCreate{
 		Associations: apitest.MustDecode[PublicAssociationsForObjects](t, "[]", jsonOpts),
 		Properties:   apitest.MustDecode[map[string]string](t, "{\"email\":\"john.doe@example.com\",\"firstname\":\"Ada\",\"lastname\":\"Lovelace\"}", jsonOpts),
